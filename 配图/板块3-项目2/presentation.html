@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>梦想家 · 小米人车家互联 3D 互动体验 | 答辩展示</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --accent:#FF6900;--accent2:#ff8533;
+  --bg:#06080e;--card:rgba(18,21,30,.85);
+  --text:#f0f0f8;--dim:rgba(255,255,255,.55);
+  --border:rgba(255,255,255,.08);
+  --glow:rgba(255,105,0,.15);
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,'PingFang SC','SF Pro Display','Helvetica Neue',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;height:100vh;overflow-y:scroll;scroll-snap-type:y mandatory}
+
+/* === ANIMATED BACKGROUND === */
+.bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* === NAVIGATION === */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(6,8,14,.7);border-bottom:1px solid var(--border);transition:transform .3s}
+.nav-brand{font-size:14px;font-weight:300;letter-spacing:3px;color:var(--dim)}
+.nav-brand span{color:var(--accent);font-weight:600}
+.nav-links{display:flex;gap:24px}
+.nav-links a{color:var(--dim);font-size:13px;text-decoration:none;transition:color .2s;position:relative}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--accent);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+
+/* === SECTIONS === */
+section{position:relative;z-index:1;min-height:100vh;height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 60px;scroll-snap-align:start;scroll-snap-stop:always}
+
+/* === HERO === */
+.hero{text-align:center;flex-direction:column;gap:0;padding:60px 40px 30px;overflow:hidden}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,105,0,.12);border:1px solid rgba(255,105,0,.25);color:var(--accent);padding:6px 16px;border-radius:20px;font-size:12px;font-weight:500;letter-spacing:1px;animation:fadeInUp .8s ease}
+.hero h1{font-size:clamp(28px,5vw,64px);font-weight:100;letter-spacing:6px;animation:fadeInUp 1s ease .2s both;margin-top:12px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:600}
+.hero-sub{font-size:clamp(12px,1.8vw,18px);color:var(--dim);font-weight:300;letter-spacing:2px;animation:fadeInUp 1s ease .4s both;margin-top:6px}
+.hero-stats{display:flex;gap:16px;animation:fadeInUp 1s ease .6s both}
+.stat{text-align:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 22px;backdrop-filter:blur(10px);transition:all .3s}
+.stat:hover{border-color:rgba(255,105,0,.3);transform:translateY(-3px)}
+.stat-num{font-size:clamp(24px,3vw,36px);font-weight:700;color:var(--accent);display:block}
+.stat-label{font-size:11px;color:var(--dim);letter-spacing:1px;margin-top:2px}
+.scroll-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);color:var(--dim);font-size:11px;animation:bounce 2s infinite}
+
+/* === HERO COVER (large, contains subtitle + stats overlaid) === */
+.hero-cover{position:relative;width:100%;max-width:1100px;margin:14px auto 0;animation:fadeInUp 1s ease .5s both;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 16px 48px rgba(0,0,0,.5)}
+.hero-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-cover-overlay{position:absolute;inset:0;border-radius:16px;background:linear-gradient(180deg,rgba(6,8,14,.5) 0%,transparent 30%,transparent 65%,rgba(6,8,14,.6) 100%);pointer-events:none}
+.hero-cover-top{position:absolute;top:16px;left:0;right:0;text-align:center;z-index:2;color:var(--dim);font-size:clamp(11px,1.4vw,14px);letter-spacing:1px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hero-cover-bottom{position:absolute;bottom:16px;left:0;right:0;z-index:2;display:flex;justify-content:center;gap:12px}
+.hero-cover-bottom .stat{background:rgba(12,14,20,.7);border:1px solid rgba(255,255,255,.1);padding:10px 20px;backdrop-filter:blur(8px)}
+
+/* === THEME SECTION === */
+.theme-section{flex-direction:column;gap:40px}
+.theme-header{text-align:center}
+.theme-header h2{font-size:32px;font-weight:200;letter-spacing:4px;margin-bottom:8px}
+.theme-header p{color:var(--dim);font-size:15px;max-width:700px;margin:0 auto}
+.theme-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%;max-width:1000px}
+.theme-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 24px;text-align:center;transition:all .3s;backdrop-filter:blur(10px)}
+.theme-card:hover{transform:translateY(-6px);border-color:rgba(255,105,0,.3);box-shadow:0 20px 60px rgba(255,105,0,.08)}
+.theme-card .icon{font-size:40px;margin-bottom:12px;display:block}
+.theme-card h3{font-size:16px;font-weight:500;margin-bottom:6px}
+.theme-card p{font-size:12px;color:var(--dim);line-height:1.8}
+
+/* === FEATURES — CINEMATIC FULL-BLEED ACTS === */
+.feat-act{position:relative;min-height:100vh;height:100vh;display:flex;align-items:stretch;justify-content:flex-start;padding:0;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+.feat-act-bg{position:absolute;inset:0;z-index:0}
+.feat-act-bg img{width:100%;height:100%;object-fit:cover;transition:opacity .6s}
+.feat-act-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,8,14,.95) 0%,rgba(6,8,14,.85) 35%,rgba(6,8,14,.4) 65%,transparent 100%)}
+.feat-act-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:80px 60px;width:48%;min-width:420px;opacity:0;transform:translateY(30px);transition:all .8s ease}
+.feat-act.visible .feat-act-content{opacity:1;transform:translateY(0)}
+.feat-act-num{font-size:100px;font-weight:900;background:linear-gradient(180deg,rgba(255,105,0,.2),rgba(255,105,0,.03));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:-20px;letter-spacing:-6px}
+.feat-act-content h2{font-size:clamp(32px,5vw,48px);font-weight:200;letter-spacing:4px;margin-bottom:10px}
+.feat-act-sub{font-size:15px;color:var(--dim);letter-spacing:2px;margin-bottom:20px}
+.feat-act-flow{font-size:15px;color:rgba(255,255,255,.75);line-height:2.2}
+.feat-act-flow span{color:var(--accent);font-weight:600}
+.feat-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.feat-tags span{background:rgba(255,105,0,.1);border:1px solid rgba(255,105,0,.2);color:rgba(255,255,255,.8);padding:5px 12px;border-radius:8px;font-size:11px;letter-spacing:.5px}
+.feat-act-thumbs{position:absolute;bottom:40px;left:60px;z-index:3;display:flex;gap:10px;opacity:0;transform:translateY(20px);transition:all .8s ease .3s}
+.feat-act.visible .feat-act-thumbs{opacity:1;transform:translateY(0)}
+.feat-act-thumbs img{width:140px;height:80px;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.15);cursor:pointer;transition:all .3s;opacity:.7}
+.feat-act-thumbs img:hover,.feat-act-thumbs img.active,.feat-act-thumbs .thumb-video:hover,.feat-act-thumbs .thumb-video.active{opacity:1;border-color:var(--accent);transform:scale(1.05);box-shadow:0 8px 24px rgba(255,105,0,.2)}
+.thumb-video{width:140px;height:80px;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.15);cursor:pointer;transition:all .3s;opacity:.7}
+.feat-act-bg .feat-bg-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feat-act-gallery{display:none}
+
+@media(max-width:900px){
+  .feat-act-overlay{background:linear-gradient(180deg,rgba(6,8,14,.95) 0%,rgba(6,8,14,.7) 60%,transparent 100%)}
+  .feat-act-content{width:100%;min-width:auto;padding:60px 30px}
+  .feat-act-thumbs{left:30px;bottom:30px}
+  .feat-act-thumbs img{width:100px;height:56px}
+}
+
+/* === TECH SECTION === */
+.tech-section{flex-direction:column;gap:32px}
+.tech-arch{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%;max-width:1000px}
+.tech-block{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;backdrop-filter:blur(10px);transition:all .3s}
+.tech-block:hover{transform:scale(1.03);border-color:rgba(255,105,0,.2)}
+.tech-block .icon{font-size:28px;margin-bottom:8px;display:block}
+.tech-block h4{font-size:13px;font-weight:500;margin-bottom:4px}
+.tech-block p{font-size:10px;color:var(--dim);line-height:1.6}
+
+/* === AI SECTION === */
+.ai-section{flex-direction:column;gap:16px;padding:60px 40px}
+.ai-flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;max-width:1000px}
+.ai-node{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;text-align:center;min-width:120px;backdrop-filter:blur(10px);transition:all .3s}
+.ai-node:hover{border-color:rgba(255,105,0,.3);transform:translateY(-4px)}
+.ai-node .icon{font-size:22px;display:block;margin-bottom:4px}
+.ai-node strong{font-size:12px;display:block;margin-bottom:1px}
+.ai-node span{font-size:10px;color:var(--dim)}
+.ai-arrow{color:var(--accent);font-size:20px;animation:pulse 1.5s infinite}
+.ai-detail{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;width:100%;max-width:900px;margin-top:16px}
+.ai-detail-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;backdrop-filter:blur(10px)}
+.ai-detail-card h4{font-size:13px;font-weight:500;margin-bottom:4px;color:var(--accent)}
+.ai-detail-card p{font-size:11px;color:var(--dim);line-height:1.7}
+.ai-video{width:100%;max-width:720px;flex:1;min-height:0;display:flex;align-items:center}
+.ai-video video{width:100%;max-height:100%;border-radius:14px;border:1px solid var(--border);box-shadow:0 16px 48px rgba(0,0,0,.5)}
+
+/* === VALUE SECTION === */
+.value-section{flex-direction:column;gap:32px}
+.value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1000px}
+.value-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;backdrop-filter:blur(10px);transition:all .3s}
+.value-card:hover{transform:translateY(-4px);border-color:rgba(255,105,0,.2)}
+.value-card .icon{font-size:32px;margin-bottom:10px;display:block}
+.value-card h4{font-size:14px;font-weight:500;margin-bottom:6px}
+.value-card p{font-size:11px;color:var(--dim);line-height:1.7}
+.easter-egg{border-color:rgba(255,105,0,.2);background:linear-gradient(135deg,rgba(255,105,0,.06),var(--card));grid-column:span 2;display:flex;flex-direction:row;align-items:center;gap:20px;text-align:left}
+.easter-egg:hover{border-color:rgba(255,105,0,.4)}
+.egg-clock{flex-shrink:0}
+.egg-clock canvas{border-radius:50%}
+
+/* === FOOTER === */
+.footer{text-align:center;padding:60px 40px;position:relative;z-index:1;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;scroll-snap-align:start}
+.footer h2{font-size:28px;font-weight:200;letter-spacing:4px;margin-bottom:8px}
+.footer h2 span{color:var(--accent);font-weight:500}
+.footer p{color:var(--dim);font-size:13px;letter-spacing:2px}
+
+/* === SECTION HEADERS === */
+.section-header{text-align:center;margin-bottom:8px}
+.section-header h2{font-size:28px;font-weight:200;letter-spacing:4px}
+.section-header h2 span{color:var(--accent);font-weight:500}
+.section-header p{color:var(--dim);font-size:13px;margin-top:4px}
+
+/* === SCROLL REVEAL ANIMATIONS === */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+.reveal-delay-5{transition-delay:.5s}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .8s ease,transform .8s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.9);transition:opacity .8s ease,transform .8s ease}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(255,105,0,.1)}50%{box-shadow:0 0 40px rgba(255,105,0,.25)}}
+
+.float{animation:float 3s ease-in-out infinite}
+.glow-border{animation:glow 2s ease-in-out infinite}
+
+/* === RESPONSIVE === */
+@media(max-width:768px){
+  section{padding:60px 24px}
+  .theme-cards,.tech-arch{grid-template-columns:1fr}
+  .ai-detail,.value-grid{grid-template-columns:1fr}
+  .hero-stats{flex-wrap:wrap;justify-content:center}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<canvas class="bg-canvas" id="bgCanvas"></canvas>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-brand"><span>梦想家</span> · 小米人车家互联</div>
+  <div class="nav-links">
+    <a href="#hero">首页</a>
+    <a href="#theme">主题</a>
+    <a href="#features">功能</a>
+    <a href="#tech">技术</a>
+    <a href="#ai">AI协作</a>
+    <a href="#value">价值</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-badge">🏆 Google AI 创意大赛参赛作品</div>
+  <h1>梦想家 · <span>万物互联</span></h1>
+  <div class="hero-cover">
+    <img src="assets/screenshots/封面.png" alt="Demo 封面">
+    <div class="hero-cover-overlay"></div>
+    <p class="hero-cover-top">一个人，一天，16 项互联功能，零距离感受智能生活</p>
+    <div class="hero-cover-bottom">
+      <div class="stat"><span class="stat-num">4</span><span class="stat-label">幕叙事</span></div>
+      <div class="stat"><span class="stat-num">5</span><span class="stat-label">大场景</span></div>
+      <div class="stat"><span class="stat-num">16</span><span class="stat-label">项互联</span></div>
+      <div class="stat"><span class="stat-num">∞</span><span class="stat-label">想象空间</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ 向下滚动探索</div>
+</section>
+
+<!-- THEME -->
+<section class="theme-section" id="theme">
+  <div class="section-header reveal">
+    <h2>作品<span>主题</span></h2>
+    <p>以"小张的一天"为叙事主线，让用户亲手体验万物互联的未来生活</p>
+  </div>
+  <div class="theme-cards">
+    <div class="theme-card reveal reveal-delay-1">
+      <span class="icon">🎮</span>
+      <h3>沉浸式 3D 互动</h3>
+      <p>不是看视频，不是读文档。你就是主角，走进场景，亲手触发每一个互联功能。</p>
+    </div>
+    <div class="theme-card reveal reveal-delay-2">
+      <span class="icon">📖</span>
+      <h3>叙事驱动体验</h3>
+      <p>四幕故事从早到晚，16项功能自然串联。技术参数变成可感知的生活场景。</p>
+    </div>
+    <div class="theme-card reveal reveal-delay-3">
+      <span class="icon">🌐</span>
+      <h3>零门槛即开即玩</h3>
+      <p>纯 Web 技术，浏览器打开即可体验。无需安装，无需设备，人人可达。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="feat-act" id="features" data-anim>
+  <div class="feat-act-bg"><img src="assets/screenshots/home2.png" class="feat-bg-img"><video class="feat-bg-vid" muted loop playsinline style="display:none"></video></div>
+  <div class="feat-act-overlay"></div>
+  <div class="feat-act-content">
+    <span class="feat-act-num">01</span>
+    <h2>🌅 早晨居家</h2>
+    <p class="feat-act-sub">智能家居的清晨协奏曲</p>
+    <p class="feat-act-flow">清晨闹钟响起，<span>灯光渐亮、窗帘自动拉开</span>，阳光洒入卧室。走到客厅，对小爱说一声"早安"，电视自动投屏播放早间新闻。出门前，手机上正在看的内容<span>无缝流转</span>，路上继续。</p>
+    <div class="feat-tags"><span>💡 智能早安模式</span><span>📺 手机投屏电视</span><span>🗣️ 小爱语音</span><span>📱 离家内容流转</span></div>
+  </div>
+  <div class="feat-act-thumbs">
+    <img src="assets/screenshots/home2.png" class="active" onclick="switchBg(this)">
+    <video src="assets/videos/1-1.mp4" muted loop playsinline class="thumb-video" onclick="switchBgVideo(this)"></video>
+    <video src="assets/videos/1-2.mp4" muted loop playsinline class="thumb-video" onclick="switchBgVideo(this)"></video>
+  </div>
+</section>
+
+<section class="feat-act" data-anim>
+  <div class="feat-act-bg"><img src="assets/screenshots/car2.png" class="feat-bg-img"><video class="feat-bg-vid" muted loop playsinline style="display:none"></video></div>
+  <div class="feat-act-overlay"></div>
+  <div class="feat-act-content">
+    <span class="feat-act-num">02</span>
+    <h2>🚗 出行上车</h2>
+    <p class="feat-act-sub">无缝衔接的智能出行</p>
+    <p class="feat-act-flow">走近小米 SU7，<span>蓝牙感应自动解锁</span>，车灯闪烁致意。坐进驾驶座，手机无感连接车机，刚才设好的<span>导航自动流转到天际屏</span>。一键开启音乐，旋律从手机断点处继续。途中语音唤醒小爱，远程查看家中摄像头。</p>
+    <div class="feat-tags"><span>🔓 蓝牙解锁</span><span>🗺️ 导航流转</span><span>🎵 音乐续播</span><span>🏠 车家互联</span></div>
+  </div>
+  <div class="feat-act-thumbs">
+    <img src="assets/screenshots/car2.png" class="active" onclick="switchBg(this)">
+    <video src="assets/videos/2-1.mp4" muted loop playsinline class="thumb-video" onclick="switchBgVideo(this)"></video>
+  </div>
+</section>
+
+<section class="feat-act" data-anim>
+  <div class="feat-act-bg"><img src="assets/screenshots/office2.png" class="feat-bg-img"><video class="feat-bg-vid" muted loop playsinline style="display:none"></video></div>
+  <div class="feat-act-overlay"></div>
+  <div class="feat-act-content">
+    <span class="feat-act-num">03</span>
+    <h2>💼 办公协同</h2>
+    <p class="feat-act-sub">跨设备无缝协作</p>
+    <p class="feat-act-flow">坐到工位，<span>手机画面一键镜像到电脑</span>，无需数据线。备忘录从手机<span>接力到平板</span>继续编辑。戴上耳机听歌，点击平板，<span>音频自动流转</span>，换首歌换个心情。走进会议室，手机一键投屏到大屏，开始汇报。</p>
+    <div class="feat-tags"><span>💻 Windows互联</span><span>📱 应用接力</span><span>🎧 耳机流转</span><span>📊 会议投屏</span></div>
+  </div>
+  <div class="feat-act-thumbs">
+    <img src="assets/screenshots/office2.png" class="active" onclick="switchBg(this)">
+    <video src="assets/videos/3-1.mp4" muted loop playsinline class="thumb-video" onclick="switchBgVideo(this)"></video>
+    <video src="assets/videos/3-2.mp4" muted loop playsinline class="thumb-video" onclick="switchBgVideo(this)"></video>
+  </div>
+</section>
+
+<section class="feat-act" data-anim>
+  <div class="feat-act-bg"><img src="assets/screenshots/evening2.png" class="feat-bg-img"><video class="feat-bg-vid" muted loop playsinline style="display:none"></video></div>
+  <div class="feat-act-overlay"></div>
+  <div class="feat-act-content">
+    <span class="feat-act-num">04</span>
+    <h2>🌆 傍晚归家</h2>
+    <p class="feat-act-sub">温馨互联的居家时光</p>
+    <p class="feat-act-flow">下班回家，<span>到家模式自动激活</span>，灯光亮起迎接。窝在沙发看一部电影，画面温暖。门铃响了——电视右上角<span>画中画弹出门口摄像头</span>画面，快递员正在等候。不用起身，一切尽在掌握。</p>
+    <div class="feat-tags"><span>🏠 到家模式</span><span>📺 影院体验</span><span>🔔 门铃联动电视</span></div>
+  </div>
+  <div class="feat-act-thumbs">
+    <img src="assets/screenshots/evening2.png" class="active" onclick="switchBg(this)">
+    <video src="assets/videos/4-1.mp4" muted loop playsinline class="thumb-video" onclick="switchBgVideo(this)"></video>
+    <video src="assets/videos/4-2.mp4" muted loop playsinline class="thumb-video" onclick="switchBgVideo(this)"></video>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="tech-section" id="tech">
+  <div class="section-header reveal">
+    <h2>实现<span>逻辑</span></h2>
+    <p>纯前端架构，模块化设计，8 个独立 JS 模块协同工作</p>
+  </div>
+  <div class="tech-arch">
+    <div class="tech-block reveal">
+      <span class="icon">🎨</span>
+      <h4>Three.js 3D 引擎</h4>
+      <p>实时渲染 5 个场景<br>温暖积木风格<br>昼夜光照变化</p>
+    </div>
+    <div class="tech-block reveal">
+      <span class="icon">📜</span>
+      <h4>叙事引擎</h4>
+      <p>4 章节自动推进<br>交互锁定防跳步<br>自由模式解锁</p>
+    </div>
+    <div class="tech-block reveal">
+      <span class="icon">🖥️</span>
+      <h4>Canvas 动态纹理</h4>
+      <p>2x 高清分辨率<br>车机/电视/手机/平板<br>实时内容绘制</p>
+    </div>
+    <div class="tech-block reveal">
+      <span class="icon">✨</span>
+      <h4>粒子与特效</h4>
+      <p>流光粒子系统<br>设备间数据可视化<br>摄像机特写缓动</p>
+    </div>
+    <div class="tech-block reveal">
+      <span class="icon">🎵</span>
+      <h4>音频系统</h4>
+      <p>三层音频管理<br>跨设备音乐流转<br>场景感知切换</p>
+    </div>
+    <div class="tech-block reveal">
+      <span class="icon">🚗</span>
+      <h4>SU7 座舱还原</h4>
+      <p>天际屏 + 中控屏<br>平底方向盘<br>Nappa 座椅细节</p>
+    </div>
+    <div class="tech-block reveal">
+      <span class="icon">📱</span>
+      <h4>HyperOS UI</h4>
+      <p>手机/平板界面还原<br>圆角设备建模<br>毛玻璃交互面板</p>
+    </div>
+    <div class="tech-block reveal">
+      <span class="icon">🔔</span>
+      <h4>交互反馈</h4>
+      <p>通知即时替换<br>引导光效系统<br>进度追踪面板</p>
+    </div>
+  </div>
+</section>
+
+<!-- AI -->
+<section class="ai-section" id="ai">
+  <div class="section-header reveal">
+    <h2>Gemini AI <span>全链路协作</span></h2>
+    <p>借助 Google Gemini 能力加速创意落地，覆盖从策划到呈现的完整链路</p>
+  </div>
+  <div class="ai-flow reveal">
+    <div class="ai-node"><span class="icon">💡</span><strong>创意策划</strong><span>Gemini</span></div>
+    <span class="ai-arrow">→</span>
+    <div class="ai-node"><span class="icon">📝</span><strong>剧情编排</strong><span>Gemini</span></div>
+    <span class="ai-arrow">→</span>
+    <div class="ai-node"><span class="icon">💻</span><strong>代码生成</strong><span>Gemini</span></div>
+    <span class="ai-arrow">→</span>
+    <div class="ai-node"><span class="icon">🎨</span><strong>视觉设计</strong><span>NanoBanana</span></div>
+    <span class="ai-arrow">→</span>
+    <div class="ai-node"><span class="icon">🎬</span><strong>视频生成</strong><span>Veo</span></div>
+    <span class="ai-arrow">→</span>
+    <div class="ai-node"><span class="icon">🎵</span><strong>配乐创作</strong><span>Gemini</span></div>
+  </div>
+  <div class="ai-video">
+    <video src="assets/videos/小米人车家3D体验.mp4" controls autoplay muted loop playsinline></video>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section class="value-section" id="value">
+  <div class="section-header reveal">
+    <h2>创新亮点与<span>应用价值</span></h2>
+    <p>不只是 Demo，更是一种全新的产品体验传达方式</p>
+  </div>
+  <div class="value-grid">
+    <div class="value-card reveal reveal-delay-1">
+      <span class="icon">🎯</span>
+      <h4>功能即故事</h4>
+      <p>将抽象的技术参数转化为可感知的生活场景，用户不再"看"功能，而是"经历"功能。</p>
+    </div>
+    <div class="value-card reveal reveal-delay-2">
+      <span class="icon">🌍</span>
+      <h4>零门槛传播</h4>
+      <p>纯 Web 实现，一个链接即可分享。无需下载安装，跨平台跨设备，人人可达。</p>
+    </div>
+    <div class="value-card reveal reveal-delay-3">
+      <span class="icon">🤖</span>
+      <h4>AI 全链路赋能</h4>
+      <p>从创意到代码到视觉到配乐，Gemini 生态贯穿全程，展示 AI 作为创作伙伴的巨大潜力。</p>
+    </div>
+    <div class="value-card reveal reveal-delay-1">
+      <span class="icon">🔄</span>
+      <h4>可复制范式</h4>
+      <p>叙事驱动 + 3D 互动 + AI 协作的模式，可推广到任何产品的功能展示与用户教育。</p>
+    </div>
+    <div class="value-card reveal reveal-delay-2">
+      <span class="icon">💡</span>
+      <h4>降低认知成本</h4>
+      <p>16 项互联功能通过一天的故事自然串联，用户无需记忆，体验即理解。</p>
+    </div>
+    <div class="value-card reveal reveal-delay-3">
+      <span class="icon">🚀</span>
+      <h4>未来可扩展</h4>
+      <p>模块化架构支持新场景、新功能的快速接入，可持续迭代演进。</p>
+    </div>
+    <div class="value-card easter-egg reveal reveal-delay-4">
+      <div class="egg-clock" id="eggClock">
+        <canvas id="eggClockCanvas" width="80" height="80"></canvas>
+      </div>
+      <div class="egg-text">
+        <h4>🥚 隐藏彩蛋</h4>
+        <p>办公室墙上的时钟会随故事推进变化——<br>进入时 10:00，工作后 14:00，下班时 18:00。<br>时间在流动，故事在发生。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <h2>梦想家 · <span>让万物互联触手可及</span></h2>
+  <p>小米 HyperOS · 人车家全生态 — 让每一个设备，都成为彼此的延伸</p>
+</div>
+
+<script>
+// === ANIMATED BACKGROUND (floating particles + connections) ===
+(function(){
+  const canvas=document.getElementById('bgCanvas');
+  const ctx=canvas.getContext('2d');
+  let W,H,particles=[];
+  function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+  resize();addEventListener('resize',resize);
+
+  class Particle{
+    constructor(){this.reset()}
+    reset(){
+      this.x=Math.random()*W;this.y=Math.random()*H;
+      this.vx=(Math.random()-.5)*.3;this.vy=(Math.random()-.5)*.3;
+      this.r=Math.random()*2+1;
+      this.alpha=Math.random()*.3+.1;
+    }
+    update(){
+      this.x+=this.vx;this.y+=this.vy;
+      if(this.x<0||this.x>W)this.vx*=-1;
+      if(this.y<0||this.y>H)this.vy*=-1;
+    }
+    draw(){
+      ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,105,0,${this.alpha})`;ctx.fill();
+    }
+  }
+
+  for(let i=0;i<60;i++)particles.push(new Particle());
+
+  function animate(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{p.update();p.draw()});
+    // Draw connections
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x;
+        const dy=particles[i].y-particles[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<150){
+          ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle=`rgba(255,105,0,${.06*(1-dist/150)})`;
+          ctx.lineWidth=.5;ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+// === THUMBNAIL CLICK → SWITCH BACKGROUND ===
+function switchBg(thumb){
+  const section=thumb.closest('.feat-act');
+  const bgImg=section.querySelector('.feat-bg-img');
+  const bgVid=section.querySelector('.feat-bg-vid');
+  // Show image, hide video
+  if(bgVid){bgVid.style.display='none';bgVid.pause()}
+  bgImg.style.display='';
+  bgImg.style.opacity='0';
+  setTimeout(()=>{
+    bgImg.src=thumb.src;
+    bgImg.style.opacity='1';
+  },300);
+  // Update active state
+  section.querySelectorAll('.feat-act-thumbs img,.feat-act-thumbs .thumb-video').forEach(t=>t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+
+function switchBgVideo(thumb){
+  const section=thumb.closest('.feat-act');
+  const bgImg=section.querySelector('.feat-bg-img');
+  const bgVid=section.querySelector('.feat-bg-vid');
+  // Hide image, show video
+  bgImg.style.display='none';
+  bgVid.src=thumb.src;
+  bgVid.style.display='';
+  bgVid.style.opacity='0';
+  bgVid.play();
+  setTimeout(()=>{bgVid.style.opacity='1'},100);
+  // Update active state
+  section.querySelectorAll('.feat-act-thumbs img,.feat-act-thumbs .thumb-video').forEach(t=>t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+
+// === SCROLL ANIMATIONS ===
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // Animate children with reveal classes
+      e.target.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach((el,i)=>{
+        setTimeout(()=>el.classList.add('visible'), i*100);
+      });
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('[data-anim],section').forEach(el=>observer.observe(el));
+
+// === EASTER EGG CLOCK (cycles 10:00 → 14:00 → 18:00) ===
+(function(){
+  const cv=document.getElementById('eggClockCanvas');
+  if(!cv)return;
+  const ctx=cv.getContext('2d');
+  const times=[{h:10,m:0},{h:14,m:0},{h:18,m:0}];
+  let idx=0,animT=0;
+  function drawClock(h,m){
+    const w=80,cx=40,cy=40,r=34;
+    ctx.clearRect(0,0,w,w);
+    // Face
+    ctx.fillStyle='rgba(255,255,255,.08)';ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='rgba(255,105,0,.4)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+    // Hour marks
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI/6-Math.PI/2;
+      const x1=cx+Math.cos(a)*(r-6),y1=cy+Math.sin(a)*(r-6);
+      const x2=cx+Math.cos(a)*(r-2),y2=cy+Math.sin(a)*(r-2);
+      ctx.strokeStyle=i%3===0?'rgba(255,255,255,.5)':'rgba(255,255,255,.2)';
+      ctx.lineWidth=i%3===0?2:1;
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    }
+    // Hour hand
+    const ha=(h%12+m/60)*Math.PI/6-Math.PI/2;
+    ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(ha)*18,cy+Math.sin(ha)*18);ctx.stroke();
+    // Minute hand
+    const ma=m*Math.PI/30-Math.PI/2;
+    ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(ma)*26,cy+Math.sin(ma)*26);ctx.stroke();
+    // Center dot
+    ctx.fillStyle='#FF6900';ctx.beginPath();ctx.arc(cx,cy,3,0,Math.PI*2);ctx.fill();
+    // Time text
+    ctx.fillStyle='rgba(255,255,255,.4)';ctx.font='9px sans-serif';ctx.textAlign='center';
+    ctx.fillText(h+':'+String(m).padStart(2,'0'),cx,cy+r+12);
+  }
+  function tick(){
+    animT++;
+    if(animT%120===0)idx=(idx+1)%times.length;
+    drawClock(times[idx].h,times[idx].m);
+    requestAnimationFrame(tick);
+  }
+  drawClock(10,0);
+  tick();
+})();
+
+// === SMOOTH SCROLL NAV ===
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target)target.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
