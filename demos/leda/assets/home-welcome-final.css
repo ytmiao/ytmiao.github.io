@@ -1,0 +1,27 @@
+/* Homepage welcome — final compact alignment layer. */
+#workbenchScroll .hero[data-od-id="welcome-hero"] #heroSub {
+  display: none !important;
+}
+
+#workbenchScroll:has(#workbenchDashboard:not([hidden])) > .content {
+  padding-top: 12px !important;
+}
+
+#workbenchScroll:has(#workbenchDashboard:not([hidden])) .hero[data-od-id="welcome-hero"] {
+  margin-bottom: 12px !important;
+  padding-bottom: 0 !important;
+}
+
+#workbenchScroll:has(#quickStart:not([hidden])) {
+  padding-top: clamp(48px, 8vh, 80px) !important;
+}
+
+#workbenchScroll:has(#quickStart:not([hidden])) .hero[data-od-id="welcome-hero"] {
+  margin-bottom: 12px !important;
+}
+
+@media (max-width: 640px) {
+  #workbenchScroll:has(#quickStart:not([hidden])) {
+    padding-top: 28px !important;
+  }
+}

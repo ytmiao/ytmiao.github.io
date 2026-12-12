@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目创建 · AI 协作建议流程</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:28px;background:#fafbfc;color:#253039;font-family:"Microsoft YaHei","Segoe UI",sans-serif;letter-spacing:0}
+main{width:100%;max-width:1280px;min-width:0}
+.legend{display:flex;justify-content:center;align-items:center;gap:24px;font-size:12px;line-height:20px;color:#66727c}
+.legend span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.legend i{width:7px;height:7px;border-radius:50%}
+.ai-key{background:#43a58d}.human-key{background:#d0a04c}.joint-key{background:#849bad}
+.diagram{width:100%;overflow-x:auto;margin:8px 0 18px}
+svg{display:block;width:100%;max-width:1200px;height:auto;margin:auto}
+.node{stroke-width:1}.ai{fill:#eef8f5;stroke:#a6d4c5}.human{fill:#fff8eb;stroke:#e5c78e}.joint{fill:#f0f4f8;stroke:#b7c7d5}
+.edge{fill:none;stroke:#a0acb5;stroke-width:1.25}.branch{stroke:#b2bbc2}
+.edge-label{font-size:11px;fill:#7b8790;font-family:"Microsoft YaHei","Segoe UI",sans-serif}
+.label{height:80px;display:flex;flex-direction:column;justify-content:center;gap:4px;font-family:"Microsoft YaHei","Segoe UI",sans-serif}
+.label .role{font-size:11px;line-height:14px;color:#6a7b75}
+.label b{font-size:15px;line-height:21px;font-weight:600;color:#24353b}
+.label small{font-size:12px;line-height:18px;color:#738089;overflow-wrap:anywhere}
+.result{height:54px;gap:3px}.result b{font-size:13px;line-height:18px}.result small{font-size:11px;line-height:16px}
+footer{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:12px;line-height:20px;color:#89949d}
+footer a{color:#71818e;text-decoration:none;border-bottom:1px solid #d1d9df}
+footer a:hover{color:#344b5b}
+.note{margin:8px 0 0;text-align:center;font-size:12px;line-height:20px;color:#89949d}
+@media(max-width:700px){body{padding:20px 16px}.legend{gap:16px;font-size:11px}svg{width:1120px;max-width:none}.diagram{margin-top:0}footer{text-align:center}}
+@media print{body{padding:16px;background:white;min-height:0}@page{size:landscape;margin:12mm}}
+</style>
+</head>
+<body>
+<main>
+<div class="legend" aria-label="流程分工图例"><span><i class="human-key"></i>人</span><span><i class="ai-key"></i>AI 自动处理</span><span><i class="joint-key"></i>人和 Agent 协作</span></div>
+<section class="diagram" aria-label="建议的项目创建 AI 协作流程">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 436" role="img" aria-label="五步创建项目：明确目标、确认任务、人工分工、确认依赖并生成地图、检查后启动。支持持续手动编辑或对话修改。"><defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#a0acb5"/></marker></defs><path class="edge" d="M232 206 H254" marker-end="url(#arrow)"/><path class="edge" d="M470 206 H492" marker-end="url(#arrow)"/><path class="edge" d="M708 206 H730" marker-end="url(#arrow)"/><path class="edge" d="M946 206 H968" marker-end="url(#arrow)"/><path class="edge branch" d="M1076 154 V94 H362 V154" marker-end="url(#arrow)"/><text class="edge-label" x="720" y="83" text-anchor="middle">持续手动编辑或对话修改 · 先预览局部变更，再确认应用</text><g class="step"><rect class="node joint" x="16" y="154" width="216" height="104" rx="7"/><foreignObject x="30" y="166" width="188" height="80"><div xmlns="http://www.w3.org/1999/xhtml" class="label"><span class="role">AI 整理 · 人确认</span><b>1 · 目标与边界</b><small>范围、交付与完成标准</small></div></foreignObject></g><g class="step"><rect class="node joint" x="254" y="154" width="216" height="104" rx="7"/><foreignObject x="268" y="166" width="188" height="80"><div xmlns="http://www.w3.org/1999/xhtml" class="label"><span class="role">AI 建议 · 人确认</span><b>2 · 确认任务节点</b><small>先大块拆解，再逐步细化</small></div></foreignObject></g><g class="step"><rect class="node human" x="492" y="154" width="216" height="104" rx="7"/><foreignObject x="506" y="166" width="188" height="80"><div xmlns="http://www.w3.org/1999/xhtml" class="label"><span class="role">人来决定</span><b>3 · 人工指定人员</b><small>负责人、协作者与验收人</small></div></foreignObject></g><g class="step"><rect class="node joint" x="730" y="154" width="216" height="104" rx="7"/><foreignObject x="744" y="166" width="188" height="80"><div xmlns="http://www.w3.org/1999/xhtml" class="label"><span class="role">AI 建议 · 人确认</span><b>4 · 确认依赖与地图</b><small>前置关系、交接与循环校验</small></div></foreignObject></g><g class="step"><rect class="node human" x="968" y="154" width="216" height="104" rx="7"/><foreignObject x="982" y="166" width="188" height="80"><div xmlns="http://www.w3.org/1999/xhtml" class="label"><span class="role">负责人确认</span><b>5 · 检查后启动</b><small>确认后才派发执行任务</small></div></foreignObject></g><path class="edge branch" d="M600 258 V326" marker-end="url(#arrow)"/><rect class="node joint" x="492" y="326" width="216" height="74" rx="7"/><foreignObject x="506" y="336" width="188" height="54"><div xmlns="http://www.w3.org/1999/xhtml" class="label result"><b>每步可保存草稿</b><small>未分配或未确认时不启动</small></div></foreignObject></svg>
+</section>
+<footer><span>先确认任务，再确定人员，最后确认依赖</span><a href="./project-creation-flow.mmd">流程源文件</a></footer>
+<p class="note">每步可手工完成，AI 不可用时也能继续。修改只影响相关内容，已确认结果保留，关键变更重新确认。</p>
+</main>
+</body>
+</html>

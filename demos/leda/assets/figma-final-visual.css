@@ -1,0 +1,1335 @@
+/* Figma visual skin. Presentation only: v1.0 layout, position, visibility and behaviour stay intact. */
+:root {
+  --app-nav-w: 272px;
+  --app-topbar-h: 60px;
+  --app-composer-max: 800px;
+  --app-content-max: 1118px;
+  --pd-max: 1118px;
+  --final-card-border: var(--qt-fill-2);
+  --final-card-hover: 0 4px 12px var(--qt-fill-2);
+  --final-menu-shadow: 0 12px 20px var(--qt-fill-2);
+  --final-dialog-shadow: 0 12px 40px var(--qt-fill-2);
+}
+
+body, button, input, textarea, select {
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+body { color: var(--qt-text-primary); }
+::selection { color: var(--qt-text-primary); background: var(--qt-fill-4); }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible,
+select:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--qt-brand);
+  outline-offset: 2px;
+}
+* { scrollbar-color: var(--qt-fill-4) transparent; scrollbar-width: thin; }
+*::-webkit-scrollbar { width: 4px; height: 4px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--qt-fill-4); border-radius: var(--qt-radius-6); }
+
+/* Shell */
+.sidebar { background: var(--qt-fill-1); border-color: var(--qt-border-1); }
+.sidebar__brand, .sidebar__bottom, .topbar { border-color: var(--qt-border-1); }
+.sidebar__brand { min-height: 60px; padding: 12px 20px 8px; }
+.sidebar__brand .logo { width: 28px; height: 28px; flex-basis: 28px; }
+.brand-text b { font-size: 18px; line-height: 28px; }
+.brand-text span { font-size: 12px; line-height: 20px; }
+.sidebar__scroll { padding: 4px 12px 16px; }
+.topbar {
+  flex-basis: 60px;
+  height: 60px;
+  padding: 0 20px;
+  border-bottom: 0;
+  background: #ffffff;
+  backdrop-filter: none;
+}
+.topbar h1, .brand-text b, .section-label { color: var(--qt-text-primary); font-weight: 500; }
+.brand-text span, .project__meta, .task__meta, .standalone__count, .archived__count { color: var(--qt-text-tertiary); }
+
+/* Navigation and list states */
+.nav__item, .project__row, .task__row, .archived__head {
+  color: var(--qt-text-secondary);
+  border-radius: var(--qt-radius-5);
+}
+.nav__item { height: 36px; padding: 0 8px; gap: 8px; }
+.projects { margin-top: 16px; padding-top: 16px; }
+.projects__head { min-height: 24px; padding: 0 6px 8px 8px; }
+.projects__head .section-label { color: var(--qt-text-tertiary); font-size: 14px; font-weight: 400; line-height: 20px; }
+.project-tree { gap: 2px; }
+.project__row { min-height: 36px; padding: 6px 6px 6px 8px; gap: 8px; }
+.project__name { font-size: 14px; line-height: 20px; font-weight: 400; }
+.project__count { border: 1px solid var(--qt-border-1); background: var(--qt-fill-2); color: var(--qt-text-secondary); }
+.task-list { gap: 2px; margin: 2px 0 8px; }
+.task__row { min-height: 36px; padding: 0 6px 0 8px; gap: 8px; }
+.task__name { color: var(--qt-text-secondary); font-size: 14px; line-height: 20px; font-weight: 400; }
+.task__meta { color: var(--qt-text-tertiary); font-size: 10px; }
+.nav__item:hover, .project__row:hover, .task__row:hover, .archived__head:hover { background: var(--qt-fill-3); }
+.nav__item.is-active, .project__row.is-selected, .task__row.is-selected {
+  color: var(--qt-text-primary);
+  background: var(--qt-fill-2);
+  box-shadow: none;
+}
+.project__row.is-selected .project__name, .task__row.is-selected .task__name { color: var(--qt-text-primary); font-weight: 500; }
+.icon-btn, .project__more, .task__more { border-radius: var(--qt-radius-5); }
+.icon-btn:hover, .project__more:hover, .task__more:hover { background: var(--qt-fill-3); }
+
+/* Agent image occupies the existing slots; slot geometry is untouched. */
+.hero__avatar, .task-preview__avatar, .mini-avatar, .merge-card__avatar, .tv-msg__avatar {
+  overflow: hidden;
+  background: var(--qt-fill-2);
+  border-color: var(--qt-border-1);
+}
+.hero__avatar img, .task-preview__avatar img, .mini-avatar img,
+.merge-card__avatar img, .tv-msg__avatar img {
+  object-fit: cover;
+  border-radius: inherit;
+}
+.hero h2 { color: var(--qt-text-primary); font-weight: 500; }
+.hero h2 em { color: var(--qt-text-secondary); font-style: normal; font-weight: 400; }
+.hero p { color: var(--qt-text-secondary); }
+
+/* Cards */
+.chip, .merge-card, .dash-block, .task-preview, .quick-card, .quota,
+.pd-card, .tv-card, .tv-ext, .home-list-page__items > * {
+  background: var(--qt-fill-1);
+  border-color: var(--final-card-border);
+  border-radius: var(--qt-radius-4);
+  box-shadow: none;
+}
+.chip:hover, .merge-card:hover, .quick-card:hover, .pd-card:hover,
+.tv-card:hover, .home-list-page__items > *:hover {
+  border-color: var(--qt-border-2);
+  box-shadow: none;
+}
+.chip { color: var(--qt-text-primary); }
+.chip img { opacity: .72; }
+.dash-block__head h3, .merge-card h3, .task-preview__title b { color: var(--qt-text-primary); font-weight: 500; }
+.dash-block__head p, .merge-card__eyebrow, .task-preview__sub { color: var(--qt-text-tertiary); }
+
+/* Populated home keeps the same information, expressed with Figma's flat cards. */
+#workbenchDashboard { gap: 16px; }
+#workbenchDashboard #dashTodos,
+#workbenchDashboard #dashRecent,
+#workbenchDashboard #dashActivity,
+#workbenchDashboard #dashResults,
+.focus-hero {
+  border: 1px solid var(--final-card-border);
+  border-radius: var(--qt-radius-4);
+  background: var(--qt-fill-1);
+  box-shadow: none;
+}
+.focus-hero { padding: 20px; }
+.focus-hero__copy h3 { font-size: 20px; line-height: 28px; font-weight: 500; }
+.focus-kicker { color: var(--qt-text-primary); font-weight: 500; }
+.focus-reason span { padding: 4px 8px; border-radius: var(--qt-radius-5); background: var(--qt-fill-2); }
+.focus-option { border: 1px solid var(--final-card-border); border-radius: var(--qt-radius-4); background: var(--qt-fill-2); }
+#workbenchDashboard .dash-block__head {
+  margin: -6px -10px 2px;
+  padding: 7px 10px;
+  background: var(--qt-fill-1);
+  border-bottom: 1px solid var(--qt-border-1);
+}
+#workbenchDashboard .focus-queue__item,
+#workbenchDashboard .waiting-card { min-height: 44px; padding: 6px 0; }
+.focus-queue__item:not(.is-static):hover,
+.waiting-card:hover { border-radius: var(--qt-radius-5); background: var(--qt-fill-2); }
+
+/* Buttons */
+.btn, .send-btn, .tool-btn, .model-select, .project-select, .collapse-btn { border-radius: var(--qt-radius-5); }
+.btn--primary, .send-btn:not(:disabled) {
+  color: var(--qt-text-white);
+  background: var(--qt-brand);
+  box-shadow: none;
+}
+.btn--primary:hover, .send-btn:not(:disabled):hover { background: var(--qt-brand-hover); }
+.btn--ghost, .tool-btn, .model-select, .project-select, .collapse-btn {
+  color: var(--qt-text-primary);
+  background: var(--qt-fill-1);
+  border-color: var(--qt-border-2);
+  box-shadow: none;
+}
+.btn--ghost:hover, .tool-btn:hover, .model-select:hover,
+.project-select:hover, .collapse-btn:hover { background: var(--qt-fill-2); }
+.btn--danger { color: var(--qt-error); background: var(--qt-error-light); }
+
+/* Composer: original dock and collapsed/expanded behaviour are preserved. */
+.composer {
+  background: #ffffff;
+  border-color: var(--qt-border-2);
+  border-radius: var(--qt-radius-1);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.composer:focus-within {
+  border-color: var(--qt-border-1);
+  box-shadow: none;
+}
+.composer textarea { color: var(--qt-text-primary); }
+.composer textarea:focus { border: 0; outline: 0; box-shadow: none; }
+.composer textarea::placeholder, .composer__mini .mini-hint { color: var(--qt-text-tertiary); }
+.composer-ctx { background: var(--qt-fill-2); border-color: var(--qt-border-1); }
+
+/* Menus */
+.project-menu, .model-menu, .profile-popover, .notify-popover,
+.context-menu, .pd-menu, .tv-menu {
+  background: var(--qt-fill-1);
+  border-color: var(--qt-border-1);
+  border-radius: var(--qt-radius-4);
+  box-shadow: none;
+}
+.project-menu__item, .model-menu__item, .profile-popover button,
+.notify-popover button, .context-menu button, .pd-menu button, .tv-menu button {
+  border-radius: var(--qt-radius-5);
+}
+.project-menu__item:hover, .model-menu__item:hover, .profile-popover button:hover,
+.notify-popover button:hover, .context-menu button:hover, .pd-menu button:hover,
+.tv-menu button:hover { background: var(--qt-fill-2); }
+.project-menu__item.is-selected, .model-menu__item.is-selected {
+  color: var(--qt-text-primary);
+  background: var(--qt-fill-2);
+}
+.model-menu__item.is-selected .model-menu__icon { color: var(--qt-text-white); background: var(--qt-brand); }
+
+/* Dialogs and drawers: anchoring and dimensions are inherited from v1.0. */
+.modal__panel, .dialog__panel, .drawer__panel, .persona-panel,
+.capability-panel, .evidence-panel {
+  background: var(--qt-fill-1);
+  border-color: var(--qt-border-1);
+  border-radius: var(--qt-radius-2);
+  box-shadow: none;
+}
+.modal__head, .dialog__head, .drawer__head { border-color: var(--qt-border-1); }
+
+input, textarea, select {
+  color: var(--qt-text-primary);
+  border-color: var(--qt-border-2);
+  background: var(--qt-fill-1);
+}
+input:hover, textarea:hover, select:hover { border-color: var(--qt-fill-5); }
+input:focus, textarea:focus, select:focus { border-color: var(--qt-brand); }
+
+.tag, .badge, .status-pill, .pd-tag, .tv-tag {
+  border-color: transparent;
+  border-radius: var(--qt-radius-7);
+  background: var(--qt-fill-2);
+  color: var(--qt-text-secondary);
+}
+.toast {
+  color: var(--qt-text-primary);
+  background: var(--qt-fill-1);
+  border-color: var(--qt-border-1);
+  border-radius: var(--qt-radius-4);
+  box-shadow: none;
+}
+
+/* Project page: same interactions, Figma's neutral canvas and component density. */
+.pd__inner { max-width: 1118px; padding: 24px 0 180px; }
+.pd__header { margin-bottom: 20px; }
+.pd__folder { background: var(--qt-fill-2); border-color: var(--final-card-border); border-radius: var(--qt-radius-5); }
+.pd__title-row h2 { font-size: 24px; line-height: 34px; font-weight: 500; }
+.pd__desc { margin-top: 8px; color: var(--qt-text-secondary); font-size: 14px; line-height: 22px; }
+.project-map-page { gap: 16px; }
+.project-map-status,
+.project-map-card,
+.personal-project-lens,
+.demo-plan-record,
+.project-intake-summary {
+  border-color: var(--final-card-border);
+  border-radius: var(--qt-radius-4);
+  background: var(--qt-fill-1);
+  box-shadow: none;
+}
+.project-map-card > header { height: 60px; padding: 0 16px; border-color: var(--qt-border-1); }
+.project-map-card > header h2,
+.personal-project-lens > header h2 { font-size: 16px; line-height: 24px; font-weight: 500; }
+.map-card-actions { gap: 8px; }
+.map-card-actions button {
+  min-height: 28px;
+  padding: 4px 8px;
+  border-color: var(--final-card-border);
+  border-radius: var(--qt-radius-6);
+  background: var(--qt-fill-1);
+}
+.map-card-actions button:hover { background: var(--qt-fill-2); }
+.project-map-canvas { background-color: var(--qt-fill-1); background-image: radial-gradient(var(--qt-border-2) .75px, transparent .75px); }
+.project-map-node {
+  border-color: var(--qt-border-1);
+  border-radius: var(--qt-radius-4);
+  background: var(--qt-fill-1);
+  box-shadow: none;
+}
+.project-map-node.node-state-waiting { background: var(--qt-fill-1); }
+.project-map-node:hover { border-color: var(--qt-border-2); box-shadow: none; }
+.project-map-node.is-selected { border: 1px solid var(--qt-text-primary); box-shadow: none; }
+.map-selection { border-color: var(--final-card-border); border-radius: var(--qt-radius-4); background: #ffffff; box-shadow: none; }
+
+/* Project assets become the same flat file language as Figma file-space. */
+.project-assets { gap: 24px; padding: 0 0 48px; }
+.project-assets__hero {
+  align-items: center;
+  padding: 0 0 20px;
+  border: 0;
+  border-bottom: 1px solid var(--qt-border-1);
+  border-radius: 0;
+  background: var(--qt-fill-1);
+}
+.project-assets__hero small { color: var(--qt-text-tertiary); font-size: 12px; font-weight: 400; letter-spacing: 0; }
+.project-assets__hero h2 { margin: 4px 0; color: var(--qt-text-primary); font-size: 18px; line-height: 28px; font-weight: 500; }
+.project-assets__hero p { font-size: 12px; line-height: 20px; }
+.project-assets__summary { gap: 8px; }
+.project-assets__summary span {
+  min-width: 92px;
+  padding: 8px 12px;
+  border-color: var(--final-card-border);
+  border-radius: var(--qt-radius-5);
+  background: var(--qt-fill-2);
+}
+.project-assets__summary b { color: var(--qt-text-primary); font-size: 18px; font-weight: 500; }
+.project-assets__toolbar { padding-bottom: 16px; border-color: var(--qt-border-1); }
+.project-assets__filters button { padding: 7px 12px; border-radius: var(--qt-radius-5); }
+.project-assets__filters button.is-active { border-color: var(--qt-border-1); background: var(--qt-fill-2); color: var(--qt-text-primary); font-weight: 500; }
+.project-assets__filters span,
+.project-assets__filters .is-active span { background: var(--qt-fill-3); }
+.project-assets__search { min-width: 240px; padding: 7px 12px; border-color: var(--final-card-border); border-radius: var(--qt-radius-5); }
+.project-assets__search:focus-within { border-color: var(--qt-border-2); box-shadow: none; }
+.project-assets__content { gap: 24px; }
+.project-assets__section h3 { font-size: 16px; line-height: 24px; font-weight: 500; }
+.project-assets__list { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.project-asset-card {
+  min-height: 56px;
+  align-items: center;
+  padding: 8px;
+  border-color: transparent;
+  border-radius: var(--qt-radius-5);
+  background: var(--qt-fill-1);
+  box-shadow: none;
+}
+.project-asset-card:hover { border-color: var(--final-card-border); background: var(--qt-fill-2); box-shadow: none; }
+.project-asset-card__type { min-width: 64px; background: var(--qt-fill-2); color: var(--qt-text-secondary); font-weight: 500; }
+.project-asset-card__main b { font-weight: 400; }
+.project-asset-card__status { background: var(--qt-success-light); color: var(--qt-success); }
+.project-asset-card__arrow { color: var(--qt-text-tertiary); }
+.project-assets__privacy { border-radius: var(--qt-radius-5); }
+
+.rowlist { gap: 4px; }
+.rowcard { padding: 10px 8px; border-color: transparent; border-radius: var(--qt-radius-5); }
+.rowcard:hover, .rowcard--clickable:hover { border-color: var(--final-card-border); background: var(--qt-fill-2); box-shadow: none; }
+.rowcard__icon { background: var(--qt-fill-2); border-radius: var(--qt-radius-5); }
+
+.pd__aside { flex-basis: 500px; border-color: var(--qt-border-1); box-shadow: none; }
+.pd-aside__head { min-height: 60px; padding: 12px 16px; border-color: var(--qt-border-1); }
+.pd-aside__preview { border-color: var(--final-card-border); border-radius: var(--qt-radius-5); background: var(--qt-fill-1); }
+.pd__resizer:hover::before,
+.pd__resizer.is-dragging::before { width: 1px; background: var(--qt-border-2); }
+
+/* Exact Figma controls: 36px / r8 / 16px horizontal padding. */
+.btn {
+  min-width: 0;
+  height: 36px;
+  padding: 0 16px;
+  gap: 4px;
+  border: 1px solid transparent;
+  border-radius: var(--qt-radius-5);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+}
+.btn--ghost {
+  border-color: var(--final-card-border);
+  background: var(--qt-fill-1);
+  box-shadow: none;
+}
+.btn--primary { border-color: var(--qt-brand); }
+.btn--sm { height: 28px; padding: 0 8px; border-radius: var(--qt-radius-6); font-size: 12px; }
+.topbar__actions .icon-btn,
+.map-card-actions button,
+.project-assets__filters button,
+.project-assets__search,
+.pd-search {
+  transition: background-color .12s ease, border-color .12s ease;
+}
+
+/* Search input from file-space node 7455:11826. */
+.project-assets__search,
+.pd-search {
+  box-sizing: border-box;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 16px;
+  gap: 8px;
+  border: 1px solid var(--final-card-border);
+  border-radius: var(--qt-radius-5);
+  background: var(--qt-fill-1);
+  color: var(--qt-text-disabled);
+  box-shadow: none;
+}
+.project-assets__search { width: 240px; min-width: 240px; }
+.project-assets__search > img,
+.pd-search > img { width: 16px; height: 16px; flex: 0 0 16px; opacity: .75; }
+.project-assets__search input,
+.pd-search input {
+  height: 34px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
+  line-height: 22px;
+  box-shadow: none;
+}
+.project-assets__search input::placeholder,
+.pd-search input::placeholder { color: var(--qt-text-disabled); }
+.project-assets__search:hover,
+.pd-search:hover { border-color: var(--qt-border-2); }
+.project-assets__search:focus-within,
+.pd-search:focus-within { border-color: var(--qt-border-2); box-shadow: none; }
+
+/* Dropdown/menu container and 36px menu rows from node 7323:25121. */
+.project-menu,
+.model-menu,
+.pd-pop,
+.row-menu,
+.context-menu,
+.pd-menu,
+.tv-menu {
+  padding: 4px;
+  border: .5px solid var(--final-card-border);
+  border-radius: var(--qt-radius-4);
+  background: var(--qt-fill-1);
+  box-shadow: none;
+}
+.project-menu__item,
+.pd-pop__item,
+.row-menu__item,
+.context-menu button,
+.pd-menu button,
+.tv-menu button {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 12px;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--qt-radius-5);
+  background: transparent;
+  color: var(--qt-text-primary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+}
+.project-menu__item:hover,
+.pd-pop__item:hover,
+.row-menu__item:hover,
+.context-menu button:hover,
+.pd-menu button:hover,
+.tv-menu button:hover { background: var(--qt-fill-2); }
+.project-menu__item.is-selected { background: var(--qt-fill-2); font-weight: 400; }
+.row-menu__item.is-danger { color: var(--qt-error); }
+.row-menu__item.is-danger:hover { background: var(--qt-error-light); }
+.model-menu { padding: 4px; }
+.model-menu__item { padding: 7px 12px; border-radius: var(--qt-radius-5); }
+.model-menu__label,
+.project-menu__label,
+.pd-pop__label { padding-left: 12px; padding-right: 12px; }
+
+/* Storage indicator from the supplied reference and Figma node 7417:11698. */
+.sidebar__bottom { gap: 10px; padding: 12px; }
+.quota {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--qt-radius-5);
+  background: var(--qt-fill-2);
+  box-shadow: none;
+}
+.quota__top { gap: 8px; min-height: 24px; margin: 0; }
+.quota__top span {
+  flex: 0 0 auto;
+  color: var(--qt-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.quota__top b {
+  margin-left: auto;
+  color: var(--qt-text-primary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.quota__bar {
+  width: 63px;
+  height: 4px;
+  flex: 0 0 63px;
+  border-radius: var(--qt-radius-6);
+  background: var(--qt-fill-4);
+}
+.quota__bar i { width: 28.3%; border-radius: 8px; background: var(--qt-brand); }
+
+/* File-space rows: file icon, single flat row and hover fill. */
+.project-asset-card { gap: 8px; min-height: 52px; padding: 6px 8px; }
+.project-asset-card__icon {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  display: grid;
+  place-items: center;
+}
+.project-asset-card__icon img { width: 24px; height: 24px; }
+.project-asset-card__main { gap: 1px; }
+.project-asset-card__main b { color: var(--qt-text-primary); font-size: 14px; line-height: 20px; font-weight: 400; }
+.project-asset-card__main small { color: var(--qt-text-secondary); font-size: 12px; line-height: 18px; }
+.project-asset-card__main em { color: var(--qt-text-tertiary); font-size: 12px; line-height: 16px; }
+.project-asset-card__status { padding: 2px 8px; border-radius: 8px; font-size: 10px; line-height: 18px; }
+.project-asset-card__arrow { width: 16px; font-size: 16px; text-align: center; }
+
+/* Composer attachment follows Figma: icon-only 16px entry, no text label. */
+.composer__toolbar .tool-btn--icon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+.composer__toolbar .tool-btn--icon:hover { background: var(--qt-fill-2); }
+.composer__toolbar .tool-btn--icon img { width: 16px; height: 16px; }
+
+/* The task title already lives in the 60px top bar; conversation starts directly below it. */
+.task-view .tv__inner { padding-top: 24px; }
+.task-view .tv__thread { padding-top: 0; }
+
+/* ============================================================
+   Capability center — experts, skills and inspiration share one entry.
+   Figma references: expert cards 7098:22924, skills 7080:20079.
+   ============================================================ */
+.capability-hub-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--qt-fill-1);
+}
+.capability-hub {
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 0 20px 120px;
+}
+.capability-hub > header {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  height: 52px;
+  background: #ffffff;
+  backdrop-filter: none;
+}
+.capability-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 26px;
+  height: 100%;
+  border-bottom: 0;
+  width: 100%;
+}
+.capability-tabs button {
+  position: relative;
+  height: 100%;
+  padding: 0 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--qt-text-secondary);
+  font: inherit;
+  font-size: 16px;
+  line-height: 22px;
+  cursor: pointer;
+}
+.capability-tabs button:hover { color: var(--qt-text-primary); }
+.capability-tabs button.is-active { color: var(--qt-text-primary); font-weight: 500; }
+.capability-tabs button.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--qt-text-primary);
+}
+.capability-hub__body { width: min(1300px,100%); margin: 28px auto 0; }
+.capability-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.capability-toolbar > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 240px;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  border: 1px solid var(--qt-border-1);
+  border-radius: 8px;
+  background: #ffffff;
+}
+.capability-toolbar > label img { flex: 0 0 16px; }
+.capability-toolbar input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--qt-text-primary); font: inherit; font-size: 14px; line-height: 22px; }
+.capability-toolbar input::placeholder { color: var(--qt-border-1); }
+.capability-toolbar > p { flex: 1; margin: 0; color: var(--qt-text-tertiary); font-size: 12px; line-height: 20px; }
+.capability-segment { display: flex; gap: 4px; padding: 4px; border-radius: 8px; background: var(--qt-fill-2); }
+.capability-segment button { min-width: 72px; height: 28px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--qt-text-secondary); font: inherit; font-size: 14px; cursor: pointer; }
+.capability-segment button.is-active { background: #ffffff; color: var(--qt-text-primary); box-shadow: none; }
+
+.capability-grid { display: grid; gap: 16px; }
+.capability-grid--experts { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.capability-grid--skills { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.capability-grid--inspiration { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.capability-card {
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--qt-border-1);
+  background: #ffffff;
+  color: var(--qt-text-primary);
+}
+.capability-card:hover { border-color: var(--qt-border-2); box-shadow: none; }
+.capability-card[hidden] { display: none; }
+.capability-card--expert {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 152px;
+  padding: 16px;
+  border-radius: 8px;
+}
+.capability-card--expert header { display: flex; align-items: center; gap: 8px; }
+.capability-avatar { width: 28px; height: 28px; flex: 0 0 28px; overflow: hidden; border-radius: 50%; background: var(--qt-fill-2); }
+.capability-avatar img { display: block; width: 28px; height: 28px; object-fit: cover; }
+.capability-card header b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 22px; font-weight: 500; }
+.capability-card--expert header button { margin-left: auto; height: 28px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--qt-text-primary); color: #ffffff; font: inherit; font-size: 12px; cursor: pointer; }
+.capability-card > p { margin: 0; color: var(--qt-text-secondary); font-size: 12px; line-height: 20px; }
+.capability-card footer { display: flex; align-items: center; gap: 4px; margin-top: auto; overflow: hidden; }
+.capability-card footer span { flex: 0 0 auto; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 5px; border-radius: 8px; background: var(--qt-fill-2); color: var(--qt-text-secondary); font-size: 10px; line-height: 16px; }
+
+.capability-card--skill { position: relative; display: flex; flex-direction: column; gap: 12px; min-height: 140px; padding: 16px; overflow: hidden; border-radius: 8px; }
+.capability-card--skill::after { content: ''; position: absolute; right: -22px; top: -24px; width: 90px; height: 90px; transform: rotate(18deg); border-radius: 8px; background: linear-gradient(135deg,var(--qt-border-1),var(--qt-fill-2)); opacity: .55; pointer-events: none; }
+.capability-card--skill header { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; }
+.capability-card--skill header > div { min-width: 0; display: grid; gap: 1px; }
+.capability-card--skill header small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--qt-text-tertiary); font-size: 10px; line-height: 16px; }
+.capability-mark { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px; border-radius: 8px; color: #ffffff; font-size: 16px; font-weight: 500; }
+.capability-mark.is-orange { background: var(--qt-text-primary); }
+.capability-mark.is-yellow { background: var(--qt-fill-2); }
+.capability-mark.is-green { background: var(--qt-text-primary); }
+.capability-mark.is-purple { background: var(--qt-text-primary); }
+
+.capability-toolbar--inspiration { gap: 8px; }
+.capability-toolbar--inspiration > label:not(.inspiration-featured) { margin-left: 0; }
+.inspiration-collection {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--qt-border-1);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--qt-text-primary);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.inspiration-featured {
+  display: inline-flex;
+  width: auto !important;
+  height: auto !important;
+  align-items: center;
+  gap: 8px;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--qt-text-primary);
+  font-size: 14px;
+  line-height: 22px;
+  cursor: pointer;
+}
+.inspiration-featured input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+.inspiration-featured i { position: relative; width: 28px; height: 18px; border-radius: 8px; background: var(--qt-text-primary); }
+.inspiration-featured i::after { content: ''; position: absolute; top: 3px; right: 3px; width: 12px; height: 12px; border-radius: 50%; background: #ffffff; box-shadow: none; }
+.inspiration-featured input:not(:checked) + i { background: var(--qt-border-1); }
+.inspiration-featured input:not(:checked) + i::after { right: 13px; }
+
+.capability-card--inspiration {
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  flex-direction: column;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.inspiration-card__cover { aspect-ratio: 313 / 176; width: 100%; overflow: hidden; background: var(--qt-fill-2); }
+.inspiration-card__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.inspiration-card__body { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 12px; padding: 16px; }
+.inspiration-card__body header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.inspiration-card__body b { min-width: 0; overflow: hidden; color: var(--qt-text-primary); font-size: 14px; font-weight: 500; line-height: 22px; text-overflow: ellipsis; white-space: nowrap; }
+.inspiration-like { display: grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
+.inspiration-like:hover { background: var(--qt-fill-2); }
+.inspiration-card__body > p { display: -webkit-box; min-height: 40px; margin: 0; overflow: hidden; color: var(--qt-text-secondary); font-size: 12px; line-height: 20px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.inspiration-card__body footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; overflow: visible; }
+.inspiration-card__body footer > div { display: flex; min-width: 0; gap: 4px; overflow: hidden; }
+.inspiration-card__body footer span { display: block; flex: 0 1 auto; max-width: 88px; overflow: hidden; padding: 3px 4px; border-radius: 8px; background: var(--qt-fill-2); color: var(--qt-text-secondary); font-size: 10px; line-height: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.inspiration-card__body footer small { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; color: var(--qt-text-tertiary); font-size: 12px; line-height: 20px; }
+
+@media (max-width: 900px) {
+  .capability-grid--skills,
+  .capability-grid--inspiration { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .capability-toolbar > p { display: none; }
+}
+@media (max-width: 640px) {
+  .capability-hub { padding-left: 16px; padding-right: 16px; }
+  .capability-grid--experts,
+  .capability-grid--skills,
+  .capability-grid--inspiration { grid-template-columns: 1fr; }
+  .capability-toolbar { align-items: stretch; flex-direction: column; }
+  .capability-toolbar > label { width: 100%; }
+  .capability-segment { align-self: flex-end; }
+}
+
+/* Wide Figma boards use a four-column marketplace at the default desktop size. */
+.capability-toolbar--market { justify-content: space-between; gap: 20px; }
+.capability-categories { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.capability-categories button { flex: 0 0 auto; height: 28px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--qt-text-primary); font: inherit; font-size: 12px; cursor: pointer; }
+.capability-categories button.is-active { background: var(--qt-text-primary); color: #ffffff; }
+.capability-market-tools { display: flex; flex: 0 0 auto; align-items: center; gap: 12px; }
+.capability-market-tools > label { display: flex; align-items: center; gap: 8px; width: 240px; height: 36px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--qt-fill-2); border-radius: 8px; background: #ffffff; }
+.capability-market-tools input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--qt-text-primary); font: inherit; font-size: 14px; }.capability-market-tools input::placeholder { color: var(--qt-border-1); }
+.capability-card--expert,.capability-card--skill { cursor: pointer; }
+
+/* Expert secondary page — source frame 6958:5663. */
+.capability-detail { width: min(1280px,calc(100% - 40px)); margin: 0 auto; padding: 16px 0 96px; color: var(--qt-text-primary); }
+.capability-detail__top { height: 36px; margin-bottom: 16px; }
+.capability-detail__top button { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px 0 6px; border: 0; border-radius: 8px; background: transparent; color: var(--qt-text-primary); font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; }
+.capability-detail__top button:hover { background: var(--qt-fill-2); }.capability-detail__top img { transform: rotate(90deg); }
+.expert-detail-hero { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; gap: 12px; align-items: start; padding: 20px; border-radius: 8px; background: var(--qt-fill-2); }
+.expert-detail-avatar { width: 44px; height: 44px; overflow: hidden; border-radius: 50%; }.expert-detail-avatar img { display: block; width: 44px; height: 44px; object-fit: cover; }
+.expert-detail-hero h2 { margin: 1px 0 8px; font-size: 18px; line-height: 28px; font-weight: 500; }.expert-detail-hero h2 small { margin-left: 6px; padding: 2px 5px; border-radius: 8px; background: var(--qt-fill-2); color: var(--qt-text-secondary); font-size: 10px; font-weight: 400; vertical-align: 2px; }
+.expert-detail-hero p { margin: 0; color: var(--qt-text-primary); font-size: 14px; line-height: 22px; }.expert-detail-hero time { display: block; margin-top: 10px; color: var(--qt-text-secondary); font-size: 12px; }
+.expert-detail-hero > button { min-width: 102px; height: 36px; margin-top: 4px; border: 0; border-radius: 8px; background: var(--qt-text-primary); color: #ffffff; font: inherit; font-size: 14px; cursor: pointer; }
+.expert-resume { position: relative; padding: 24px 8px 24px; border-bottom: 1px solid var(--qt-fill-2); }.expert-resume h3,.expert-scenarios h3 { margin: 0 0 18px; font-size: 15px; line-height: 24px; font-weight: 500; }.expert-resume p { max-height: 288px; margin: 0; overflow: hidden; white-space: pre-line; color: var(--qt-text-secondary); font-size: 12px; line-height: 21px; }.expert-resume > button { position: absolute; right: 8px; bottom: 16px; border: 0; background: #ffffff; color: var(--qt-text-secondary); font: inherit; font-size: 12px; cursor: pointer; }
+.expert-scenarios { padding: 24px 8px 0; }.expert-scenarios > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }.expert-scenarios article { position: relative; min-height: 230px; overflow: hidden; border-radius: 8px; background: linear-gradient(135deg,var(--qt-fill-2),var(--qt-fill-2)); padding: 16px; }.expert-scenarios article b { font-size: 14px; font-weight: 500; }.expert-scenarios article button { position: absolute; right: 16px; top: 16px; height: 36px; padding: 0 14px; border: 1px solid var(--qt-border-1); border-radius: 8px; background: #ffffff; color: var(--qt-text-primary); font: inherit; cursor: pointer; }
+
+/* Skill secondary modal — source frame 6889:41682. */
+.capability-skill-mask { position: fixed; z-index: 300; inset: 0; display: grid; place-items: center; padding: 32px; background: var(--qt-text-primary); backdrop-filter: none; }
+.capability-skill-dialog { display: flex; flex: 0 0 480px; flex-direction: column; width: 480px; min-width: 480px; max-width: calc(100vw - 40px); height: min(720px,calc(100vh - 64px)); box-sizing: border-box; overflow: hidden; border-radius: 8px; background: #ffffff; box-shadow: none; color: var(--qt-text-primary); animation: skill-dialog-in .18s ease-out; }
+@keyframes skill-dialog-in { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+.capability-skill-dialog > header { display: flex; align-items: center; justify-content: space-between; flex: 0 0 72px; padding: 0 32px; }.capability-skill-dialog h2 { margin: 0; font-size: 18px; line-height: 28px; font-weight: 500; }.capability-skill-dialog > header button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
+.skill-detail-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 32px 0; }.skill-detail-identity { text-align: center; }.skill-detail-identity > .capability-mark { margin: 0 auto 12px; width: 60px; height: 60px; border-radius: 8px; }.skill-detail-identity > .capability-mark > i { width: 20px; height: 27px; }.skill-detail-identity h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; }.skill-detail-identity > p { max-height: 66px; margin: 14px 0 0; overflow: hidden; text-align: left; color: var(--qt-text-secondary); font-size: 12px; line-height: 20px; }.skill-detail-identity > button { display: block; margin: 4px 0 10px auto; border: 0; background: transparent; color: var(--qt-text-secondary); font: inherit; font-size: 12px; cursor: pointer; }
+.skill-detail-tags { display: flex; align-items: center; gap: 12px; overflow: hidden; white-space: nowrap; color: var(--qt-text-secondary); font-size: 12px; }.skill-detail-tags span { flex: 0 0 auto; }.skill-detail-tags em { flex: 0 0 20px; height: 20px; border: 1px solid var(--qt-border-1); border-radius: 8px; font-style: normal; line-height: 18px; }
+.skill-detail-identity dl { display: grid; grid-template-columns: repeat(3,1fr); margin: 14px 0 0; padding: 12px 0; border-radius: 8px; background: var(--qt-fill-2); }.skill-detail-identity dl div+div { border-left: 1px solid var(--qt-fill-2); }.skill-detail-identity dt { font-size: 12px; line-height: 20px; }.skill-detail-identity dd { margin: 2px 0 0; color: var(--qt-text-secondary); font-size: 10px; line-height: 16px; }
+.skill-detail-tabs { display: flex; gap: 28px; margin-top: 16px; border-bottom: 1px solid var(--qt-border-1); }.skill-detail-tabs button { position: relative; height: 40px; padding: 0; border: 0; background: transparent; color: var(--qt-text-secondary); font: inherit; font-size: 14px; cursor: pointer; }.skill-detail-tabs button.is-active { color: var(--qt-text-primary); font-weight: 500; }.skill-detail-tabs button.is-active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--qt-text-primary); }
+.skill-detail-copy { padding: 16px 0 24px; text-align: left; }.skill-detail-copy h4 { margin: 0 0 6px; font-size: 14px; line-height: 22px; font-weight: 500; }.skill-detail-copy h4:not(:first-child) { margin-top: 18px; }.skill-detail-copy p { margin: 0; color: var(--qt-text-secondary); font-size: 12px; line-height: 20px; }
+.capability-skill-dialog > footer { display: flex; justify-content: flex-end; flex: 0 0 72px; padding: 16px 32px 20px; box-sizing: border-box; }.capability-skill-dialog > footer button { min-width: 76px; height: 36px; border: 0; border-radius: 8px; background: var(--qt-text-primary); color: #ffffff; font: inherit; cursor: pointer; }
+
+@media (max-width: 1180px) {
+  .capability-toolbar--market { align-items: flex-start; flex-direction: column; }
+  .capability-market-tools { width: 100%; }.capability-market-tools > label { flex: 1; width: auto; }
+}
+@media (max-width: 1050px) {
+  .capability-grid--experts,.capability-grid--skills { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .capability-categories { max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 640px) {
+  .capability-grid--experts,.capability-grid--skills,.expert-scenarios > div { grid-template-columns: 1fr; }
+  .capability-detail { width: calc(100% - 24px); }.expert-detail-hero { grid-template-columns: 44px minmax(0,1fr); }.expert-detail-hero > button { grid-column: 1 / -1; width: 100%; }
+  .capability-skill-mask { padding: 12px; }.capability-skill-dialog { flex-basis: calc(100vw - 24px); width: calc(100vw - 24px); min-width: 0; max-width: 100%; height: calc(100vh - 24px); }.capability-skill-dialog > header,.skill-detail-scroll,.capability-skill-dialog > footer { padding-left: 20px; padding-right: 20px; }
+}
+
+@media (max-width: 720px) {
+  :root { --app-nav-w: 76px; }
+  .topbar { padding: 0 16px; }
+  .pd__inner { padding: 20px 16px 180px; }
+}
+
+/* Capability pages: match the source Figma frames rather than the generic card system. */
+.capability-hub { padding-bottom: 96px; }
+.capability-hub > header { height: 52px; }
+.capability-hub__body { margin-top: 20px; }
+.capability-toolbar { min-height: 36px; margin-bottom: 16px; }
+.capability-toolbar__space { flex: 1; }
+.capability-toolbar > label { flex: 0 0 240px; }
+.capability-grid--experts { align-items: stretch; }
+.capability-card--expert { box-sizing: border-box; min-height: 0; height: 144px; gap: 0; padding: 16px; box-shadow: none; }
+.capability-card--expert:hover { border-color: var(--qt-border-1); box-shadow: none; }
+.capability-card--expert header { height: 28px; flex: 0 0 28px; }
+.capability-card--expert header button { min-width: 56px; padding: 0 8px; background:#ffffff; color:var(--qt-text-primary); border:1px solid var(--qt-border-1); }
+.capability-card--expert > p { height: 40px; margin-top: 12px; overflow: hidden; font-size: 12px; line-height: 20px; }
+.capability-card--expert footer { height: 20px; margin-top: 12px; }
+.capability-card--expert footer span { max-width: 170px; padding: 2px 5px; border-radius: 8px; color: var(--qt-text-secondary); line-height: 16px; }
+
+.skill-market-head { display: flex; align-items: flex-start; justify-content: space-between; height: 44px; margin-bottom: 16px; }
+.skill-market-head > nav { display: flex; align-items: flex-start; gap: 32px; height: 44px; }
+.skill-market-head > nav button { position: relative; height: 36px; padding: 0; border: 0; background: transparent; color: var(--qt-text-secondary); font: inherit; font-size: 16px; line-height: 24px; cursor: pointer; }
+.skill-market-head > nav button.is-active { color: var(--qt-text-primary); font-weight: 500; }
+.skill-market-head > nav button.is-active::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 24px; height: 2px; border-radius: 8px; background: var(--qt-text-primary); transform: translateX(-50%); }
+.skill-market-head > div { display: flex; gap: 12px; }
+.skill-market-icon,.skill-create { height: 36px; border: 1px solid var(--qt-border-1); border-radius: 8px; background: #ffffff; color: var(--qt-text-primary); font: inherit; cursor: pointer; }
+.skill-market-icon { position: relative; display: grid; place-items: center; width: 36px; padding: 0; }
+.skill-market-icon i { position: absolute; right: -1px; top: -4px; width: 6px; height: 6px; border: 2px solid #ffffff; border-radius: 50%; background: var(--qt-text-primary); }
+.skill-create { min-width: 120px; padding: 0 13px; border-color: var(--qt-text-primary); background: var(--qt-text-primary); color: #ffffff; }
+.skill-create span { margin-right: 4px; font-size: 17px; }.skill-create i { margin-left: 4px; font-style: normal; }
+.capability-toolbar--skills { justify-content: space-between; }
+.skill-filters { display: flex; gap: 12px; }
+.skill-filters > button { display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px; border: 1px solid var(--qt-fill-2); border-radius: 8px; background: #ffffff; color: var(--qt-text-primary); font: inherit; font-size: 14px; cursor: pointer; }
+.skill-filters > button:first-child { min-width: 96px; }
+.skill-filters > button:nth-child(2) { min-width: 114px; }
+.skill-filters > button span { font-size: 17px; }.skill-filters > button i { color: var(--qt-text-secondary); font-style: normal; }
+.skill-filters > button em { display: grid; place-items: center; min-width: 16px; height: 16px; border-radius: 8px; background: var(--qt-fill-2); color: var(--qt-text-secondary); font-size: 10px; font-style: normal; }
+.skill-filters > label { display: flex; align-items: center; gap: 8px; width: 240px; height: 36px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--qt-fill-2); border-radius: 8px; background: #ffffff; }
+.skill-filters > label input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; }.skill-filters > label input::placeholder { color: var(--qt-border-1); }
+.capability-grid--skills { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.capability-card--skill { box-sizing: border-box; min-height: 0; height: 126px; gap: 0; padding: 16px; border-radius: 8px; }
+.capability-card--skill::after { display: none; }
+.capability-card--skill.is-featured::after { content: ''; display: block; position: absolute; z-index: 0; right: -9px; top: -20px; width: 96px; height: 104px; transform: none; border-radius: 0; clip-path: polygon(42% 0,100% 0,68% 38%,100% 38%,25% 100%,43% 55%,0 55%); background: linear-gradient(150deg,var(--qt-fill-2),var(--qt-border-1)); opacity: .8; }
+.capability-card--skill header { height: 42px; gap: 16px; }
+.capability-card--skill header > div { gap: 0; }
+.capability-card--skill header b { display: flex; align-items: center; gap: 7px; line-height: 22px; }
+.capability-card--skill header b em { color: var(--qt-text-secondary); font-size: 10px; font-style: normal; font-weight: 400; }
+.capability-card--skill header small { font-size: 12px; line-height: 20px; }
+.capability-card--skill > p { position: relative; z-index: 1; height: 40px; margin-top: 12px; overflow: hidden; color: var(--qt-text-secondary); font-size: 12px; line-height: 20px; }
+.capability-mark { position: relative; z-index: 1; width: 42px; height: 42px; flex-basis: 42px; border-radius: 8px; }
+.capability-mark img { display: block; width: 42px; height: 42px; border-radius: 8px; }
+.capability-mark > i { position: relative; display: block; width: 15px; height: 20px; box-sizing: border-box; border: 1.6px solid #ffffff; border-radius: 8px; }
+.capability-mark > i::before,.capability-mark > i::after { content: ''; position: absolute; left: 3px; width: 7px; height: 1.5px; border-radius: 8px; background: #ffffff; box-shadow: none; }
+.capability-mark > i::before { top: 5px; }.capability-mark > i::after { top: 13px; box-shadow: none; }
+.skill-add { position: relative; z-index: 2; display: grid; place-items: center; width: 24px; height: 24px; margin-left: auto; padding: 0; border: 1px solid var(--qt-border-1); border-radius: 8px; background: #ffffff; color: var(--qt-text-secondary); font-size: 18px; line-height: 1; cursor: pointer; }
+.skill-add:hover { border-color: var(--qt-border-1); background: #ffffff; }
+.capability-hub button:focus { outline: 0; }
+.capability-hub button:focus-visible { box-shadow: none; }
+
+@media (max-width: 900px) {
+  .skill-filters > button:nth-child(2) { display: none; }
+  .capability-grid--skills { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  .skill-market-head > div { display: none; }
+  .skill-filters > button { display: none; }
+  .skill-filters,.skill-filters > label { width: 100%; }
+  .capability-grid--skills { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   Workflow + Agent orchestration
+   Figma language: flat surfaces, precise 12px cards, restrained state color.
+   ============================================================ */
+.workflow-viewport,
+.scenario-graph-viewport {
+  background-color: var(--qt-fill-2);
+  background-image: radial-gradient(var(--qt-border-1) .75px, transparent .75px);
+  background-size: 20px 20px;
+}
+
+.scenario-graph-panel,
+.new-plan-flow--draft {
+  border: 1px solid var(--qt-border-1);
+  border-radius: 8px;
+  background: var(--qt-fill-1);
+  box-shadow: none;
+}
+.scenario-graph-panel > header {
+  min-height: 72px;
+  padding: 0 24px;
+  border-bottom-color: var(--qt-border-1);
+}
+.scenario-graph-panel > header small {
+  color: var(--qt-text-tertiary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+.scenario-graph-panel > header h3 {
+  margin-top: 2px;
+  color: var(--qt-text-primary);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.scenario-graph-summary { gap: 12px; }
+.scenario-graph-summary span,
+.scenario-graph-summary > small { color: var(--qt-text-secondary); font-size: 12px; line-height: 20px; }
+
+.workflow-edge,
+.scenario-edge { stroke: var(--qt-border-1); stroke-width: 1.5; }
+.workflow-canvas marker path,
+.scenario-graph-canvas marker path { fill: var(--qt-text-secondary); }
+.scenario-edge.is-flowing { stroke: var(--qt-text-primary); stroke-width: 2; stroke-dasharray: 6 6; }
+.scenario-edge-packet { fill: var(--qt-text-primary); }
+.scenario-edge.is-selected,
+.workflow-edge.is-selected { stroke: var(--qt-text-primary) !important; filter: none; }
+
+.workflow-node,
+.scenario-graph-node {
+  border: 1px solid var(--qt-border-1);
+  border-radius: 8px;
+  background: var(--qt-fill-1);
+  padding: 14px;
+  box-shadow: none;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.workflow-node:hover,
+.scenario-graph-node:hover {
+  border-color: var(--qt-border-2);
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+.workflow-node.is-selected,
+.scenario-graph-node.is-open {
+  border-color: var(--qt-text-primary);
+  box-shadow: none;
+}
+.workflow-node__state,
+.scenario-node__state {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--qt-fill-2);
+  color: var(--qt-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.workflow-node__body b,
+.scenario-node__head b { color: var(--qt-text-primary); font-size: 14px; line-height: 20px; font-weight: 500; }
+.workflow-node__body small,
+.scenario-node__head button[data-scenario-agent] { color: var(--qt-text-secondary); font-size: 12px; line-height: 20px; }
+.workflow-node__body em,
+.scenario-node__head em {
+  border-radius: 8px;
+  background: var(--qt-fill-2);
+  padding: 2px 8px;
+  color: var(--qt-text-secondary);
+  font-size: 10px;
+  line-height: 18px;
+  font-weight: 400;
+}
+.workflow-node.is-running,
+.scenario-graph-node.is-running {
+  border-color: var(--qt-border-1);
+  box-shadow: none;
+}
+.workflow-node.is-running .workflow-node__state,
+.scenario-graph-node.is-running .scenario-node__state { background: var(--qt-fill-2); color: var(--qt-text-primary); }
+.workflow-node.is-human,
+.scenario-graph-node.is-human { border-color: var(--qt-border-1); box-shadow: none; }
+.workflow-node.is-human .workflow-node__state,
+.scenario-graph-node.is-human .scenario-node__state { background: var(--qt-fill-2); color: var(--qt-text-primary); }
+.workflow-node.is-done .workflow-node__state,
+.scenario-graph-node.is-done .scenario-node__state { background: var(--qt-fill-2); color: var(--qt-text-primary); }
+
+.scenario-node__current {
+  margin-top: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--qt-fill-2);
+}
+.scenario-node__current small { color: var(--qt-text-tertiary); }
+.scenario-node__current span { color: var(--qt-text-primary); font-weight: 400; }
+
+.scenario-graph-controls {
+  right: 16px;
+  bottom: 16px;
+  height: 36px;
+  border: 1px solid var(--qt-border-1);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+}
+.scenario-graph-controls button {
+  height: 36px;
+  border-left-color: var(--qt-border-1);
+  padding: 0 12px;
+  color: var(--qt-text-primary);
+  font-size: 12px;
+}
+.scenario-graph-controls button:hover { background: var(--qt-fill-2); }
+.scenario-graph-controls span { color: var(--qt-text-secondary); font-size: 12px; }
+.scenario-graph-hint,
+.workflow-hint { color: var(--qt-text-tertiary); font-size: 12px; }
+
+/* Figma detail-dialog treatment: 480px, radius 20, padding 32, 24px rhythm. */
+.workflow-map-canvas:has(.workflow-inspector)::after,
+.workflow-map-canvas:has(.map-selection)::after,
+.scenario-graph-viewport:has(.scenario-node__detail)::before,
+.scenario-graph-viewport:has(.scenario-agent-profile)::before {
+  content: '';
+  position: absolute;
+  z-index: 28;
+  inset: 0;
+  background: var(--qt-fill-2);
+  backdrop-filter: none;
+  pointer-events: none;
+}
+.workflow-map-canvas .workflow-inspector,
+.workflow-map-canvas .map-selection {
+  z-index: 32;
+  top: 24px;
+  right: 24px;
+  width: min(480px, calc(100% - 48px));
+  max-height: calc(100% - 48px);
+  padding: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+}
+.workflow-inspector > header { align-items: center; }
+.map-selection__header { align-items: center; }
+.workflow-inspector > header small { color: var(--qt-text-secondary); font-size: 12px; line-height: 20px; }
+.workflow-inspector h3 { margin-top: 2px; font-size: 20px; line-height: 28px; font-weight: 500; }
+.workflow-map-canvas .map-selection h3 { margin: 0; color: var(--qt-text-primary); font-size: 20px; line-height: 28px; font-weight: 500; }
+.workflow-map-canvas .map-selection h3 span { border-radius: 8px; background: var(--qt-fill-2); padding: 2px 8px; font-size: 10px; font-weight: 400; }
+.workflow-inspector > header button,
+.scenario-node__detail-head button,
+.scenario-agent-profile > button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--qt-text-primary);
+  font-size: 20px;
+  line-height: 1;
+}
+.workflow-inspector > header button:hover,
+.scenario-node__detail-head button:hover,
+.scenario-agent-profile > button:hover { background: var(--qt-fill-2); }
+.workflow-map-canvas .workflow-inspector__grid { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+.workflow-map-canvas .map-selection__answers {
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: 24px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: var(--qt-fill-2);
+}
+.workflow-map-canvas .map-selection__answers > div { padding: 12px 16px; }
+.workflow-map-canvas .map-selection__answers > div + div { border-top: 1px solid var(--qt-border-1); }
+.workflow-map-canvas .map-selection__answers small { color: var(--qt-text-tertiary); font-size: 12px; line-height: 20px; font-weight: 400; }
+.workflow-map-canvas .map-selection__answers b,
+.workflow-map-canvas .map-selection__answers p { margin-top: 4px; color: var(--qt-text-primary); font-size: 14px; line-height: 22px; font-weight: 400; }
+.workflow-inspector__grid > div {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--qt-fill-2);
+}
+.workflow-inspector__grid small { color: var(--qt-text-tertiary); font-size: 12px; line-height: 20px; }
+.workflow-inspector__grid b,
+.workflow-inspector__grid p { margin-top: 4px; color: var(--qt-text-primary); font-size: 14px; line-height: 22px; font-weight: 400; }
+.workflow-inspector > footer {
+  align-items: flex-end;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top-color: var(--qt-border-1);
+  color: var(--qt-text-tertiary);
+  font-size: 12px;
+}
+.workflow-map-canvas .map-selection__foot {
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top-color: var(--qt-border-1);
+}
+.workflow-map-canvas .map-selection__source { padding: 12px 16px; border: 0; border-radius: 8px; background: var(--qt-fill-2); }
+.workflow-map-canvas .map-selection__source small { color: var(--qt-text-tertiary); font-size: 12px; }
+.workflow-map-canvas .map-selection__source b { margin-top: 4px; color: var(--qt-text-primary); font-size: 14px; line-height: 22px; font-weight: 400; }
+
+.scenario-graph-node.is-open { width: 220px; z-index: 40; }
+.scenario-graph-node.is-open:hover { transform: none; }
+.scenario-node__detail {
+  position: absolute;
+  z-index: 35;
+  left: 50%;
+  top: 50%;
+  width: 480px;
+  max-height: 470px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 32px;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+  cursor: default;
+}
+.scenario-node__detail-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.scenario-node__detail-head small { color: var(--qt-text-secondary); font-size: 12px; line-height: 20px; }
+.scenario-node__detail-head h3 { margin: 2px 0 0; color: var(--qt-text-primary); font-size: 20px; line-height: 28px; font-weight: 500; }
+.scenario-node__detail-body { max-height: 350px; margin-top: 24px; padding-right: 4px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--qt-border-1) transparent; }
+.scenario-node__detail-body > section + section { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--qt-border-1); }
+.scenario-node__brief > b,
+.scenario-node__io > b,
+.scenario-node__tool > b,
+.scenario-node__actions > b,
+.scenario-node__events > b { color: var(--qt-text-primary); font-size: 14px; line-height: 20px; font-weight: 500; }
+.scenario-node__brief p,
+.scenario-node__tool p { margin-top: 8px; color: var(--qt-text-secondary); font-size: 14px; line-height: 22px; }
+.scenario-node__actions { margin: 16px 0 0; padding: 16px; border-radius: 8px; background: var(--qt-fill-2); }
+.scenario-node__actions ol { gap: 10px; margin-top: 12px; }
+.scenario-node__actions li { grid-template-columns: 24px minmax(0,1fr); gap: 8px; }
+.scenario-node__actions li > span { width: 22px; height: 22px; background: #ffffff; font-size: 10px; }
+.scenario-node__actions li b { font-size: 12px; line-height: 18px; font-weight: 400; }
+.scenario-node__actions li small { color: var(--qt-text-tertiary); font-size: 10px; line-height: 16px; }
+.scenario-node__io > div,
+.scenario-agent-profile__tools article {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--qt-fill-2);
+}
+.scenario-node__io small { color: var(--qt-text-tertiary); font-size: 12px; }
+.scenario-node__io p { margin-top: 4px; color: var(--qt-text-primary); font-size: 12px; line-height: 20px; }
+.scenario-node__intervene { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--qt-border-1); color: var(--qt-text-tertiary); font-size: 12px; line-height: 18px; }
+
+.scenario-agent-profile {
+  z-index: 34;
+  right: 24px;
+  top: 24px;
+  width: 480px;
+  max-height: calc(100% - 48px);
+  padding: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+}
+.scenario-agent-profile > button { right: 28px; top: 28px; }
+.scenario-agent-profile > header { gap: 12px; padding-right: 36px; }
+.scenario-agent-profile > header > span {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--qt-fill-2) url('./figma-final/agent-01.png') center/cover no-repeat;
+  color: transparent;
+}
+.scenario-agent-profile header small { color: var(--qt-text-secondary); font-size: 12px; line-height: 20px; font-weight: 400; }
+.scenario-agent-profile h4 { margin-top: 2px; color: var(--qt-text-primary); font-size: 20px; line-height: 28px; font-weight: 500; }
+.scenario-agent-profile > section { margin-top: 24px; padding-top: 0; border-top: 0; }
+.scenario-agent-profile > section > b { color: var(--qt-text-primary); font-size: 14px; line-height: 20px; font-weight: 500; }
+.scenario-agent-profile dl {
+  grid-template-columns: 76px 1fr;
+  gap: 0;
+  margin-top: 12px;
+  padding: 4px 16px;
+  border-radius: 8px;
+  background: var(--qt-fill-2);
+  font-size: 12px;
+}
+.scenario-agent-profile dt,
+.scenario-agent-profile dd { padding: 10px 0; border-bottom: 1px solid var(--qt-border-1); line-height: 20px; }
+.scenario-agent-profile dt:nth-last-of-type(1),
+.scenario-agent-profile dd:nth-last-of-type(1) { border-bottom: 0; }
+.scenario-agent-profile dt { color: var(--qt-text-tertiary); }
+.scenario-agent-profile dd { color: var(--qt-text-primary); }
+.scenario-agent-profile__skills { gap: 8px; margin-top: 12px; }
+.scenario-agent-profile__skills span { border-radius: 8px; background: var(--qt-fill-2); padding: 5px 10px; color: var(--qt-text-secondary); font-size: 12px; line-height: 18px; }
+.scenario-agent-profile__tools { gap: 8px; margin-top: 12px; }
+.scenario-agent-profile__tools b { color: var(--qt-text-primary); font-size: 12px; }
+.scenario-agent-profile__tools em { color: var(--qt-text-secondary); font-size: 12px; }
+.scenario-agent-profile__tools p,
+.scenario-agent-profile__empty { color: var(--qt-text-secondary); font-size: 12px; line-height: 18px; }
+
+.scenario-edge-popover,
+.workflow-edge-popover,
+.scenario-human-card {
+  border: 1px solid var(--qt-border-1);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+}
+.scenario-human-card { background: #ffffff; }
+.scenario-human-card__icon { border-radius: 8px; background: var(--qt-fill-2); color: var(--qt-text-primary); }
+.scenario-human-card [data-scenario-grant] { border-color: var(--qt-text-primary); background: var(--qt-text-primary); color: #ffffff; }
+.scenario-edge-popover > section,
+.workflow-edge-popover > section { border-radius: 8px; background: var(--qt-fill-2); }
+
+/* Figma 红宝书：保留原始 36 × 36 像素图，不套用通用工具按钮底板。 */
+.red-book-btn {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.red-book-btn img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  image-rendering: pixelated;
+}
+.red-book-btn:focus { outline: 0; }
+.red-book-btn:focus-visible { box-shadow: none; }
+
+/* Composer model and permission menus — Figma menu density and hierarchy. */
+.model-menu {
+  width: 388px;
+  padding: 8px;
+  border: .5px solid var(--final-card-border);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+}
+.model-menu__modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--qt-fill-2);
+}
+.model-menu__modes button {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--qt-text-secondary);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.model-menu__modes button:hover { color: var(--qt-text-primary); }
+.model-menu__modes button.is-active {
+  background: #ffffff;
+  color: var(--qt-text-primary);
+  font-weight: 500;
+  box-shadow: none;
+}
+.model-menu__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 10px 5px;
+  color: var(--qt-text-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+}
+.model-menu__heading b { color: var(--qt-text-secondary); font-weight: 400; }
+.model-menu__list { display: grid; gap: 2px; }
+.model-menu__item {
+  grid-template-columns: 32px minmax(0, 1fr) auto 16px;
+  min-height: 64px;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.model-menu__icon {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--qt-border-1);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--qt-text-primary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.model-menu__item.is-selected .model-menu__icon { border-color: var(--qt-text-primary); background: var(--qt-text-primary); color: #ffffff; }
+.model-menu__copy b { color: var(--qt-text-primary); font-size: 14px; font-weight: 500; line-height: 22px; }
+.model-menu__copy small { margin-top: 0; overflow: hidden; color: var(--qt-text-tertiary); font-size: 12px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.model-menu__rate {
+  min-width: 42px;
+  padding: 3px 6px;
+  border-radius: 8px;
+  background: var(--qt-fill-2);
+  color: var(--qt-text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  white-space: nowrap;
+}
+.model-menu__check { opacity: 0; }
+.model-menu__item.is-selected .model-menu__check { opacity: 1; }
+
+.permission-select-wrap { position: relative; display: inline-flex; }
+.permission-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--qt-text-secondary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.permission-select:hover,
+.permission-select[aria-expanded="true"] { background: var(--qt-fill-2); color: var(--qt-text-primary); }
+.permission-select__status { width: 7px; height: 7px; border: 1.5px solid var(--qt-text-secondary); border-radius: 50%; box-sizing: border-box; }
+.permission-select.is-full-access .permission-select__status { border-color: var(--qt-text-primary); background: var(--qt-text-primary); box-shadow: none; }
+.permission-menu {
+  position: absolute;
+  z-index: 60;
+  right: 0;
+  bottom: calc(100% + 8px);
+  display: none;
+  width: 320px;
+  padding: 6px;
+  border: .5px solid var(--final-card-border);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+}
+.permission-menu.is-open { display: block; }
+.permission-menu__label { padding: 6px 10px; color: var(--qt-text-tertiary); font-size: 12px; line-height: 18px; }
+.permission-menu__item {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--qt-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.permission-menu__item:hover,
+.permission-menu__item.is-selected { background: var(--qt-fill-2); }
+.permission-menu__radio { width: 14px; height: 14px; border: 1.5px solid var(--qt-border-3); border-radius: 50%; box-sizing: border-box; }
+.permission-menu__item.is-selected .permission-menu__radio { border: 4px solid var(--qt-text-primary); }
+.permission-menu__item span:nth-child(2) { min-width: 0; }
+.permission-menu__item b { display: block; font-size: 14px; font-weight: 500; line-height: 20px; }
+.permission-menu__item small { display: block; margin-top: 2px; overflow: hidden; color: var(--qt-text-tertiary); font-size: 12px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.permission-menu__item > img { opacity: 0; }
+.permission-menu__item.is-selected > img { opacity: 1; }
+
+@media (max-width: 720px) {
+  .workflow-map-canvas .workflow-inspector,
+  .workflow-map-canvas .map-selection,
+  .scenario-agent-profile {
+    left: 12px;
+    right: 12px;
+    top: 12px;
+    width: auto;
+    max-height: calc(100% - 24px);
+    padding: 24px;
+  }
+  .scenario-node__detail { width: min(440px, calc(100vw - 32px)); padding: 24px; }
+}

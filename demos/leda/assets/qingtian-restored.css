@@ -1,0 +1,175 @@
+/* Source: qingtian-claw DESIGN.md and patterns/chat-home.md.
+   The merged sidebar and business view structure are deliberate Demo variants. */
+:root {
+  --qt-font: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --qt-bg: var(--qt-fill-1);
+  --qt-action: var(--qt-brand);
+  --qt-text: var(--qt-text-primary);
+  --qt-surface: var(--qt-fill-2);
+  --qt-muted: var(--qt-text-tertiary);
+  --qt-border: var(--qt-border-1);
+  --qt-shadow-card: var(--qt-shadow-2);
+  --qt-shadow-menu: var(--qt-shadow-3);
+  --qt-shadow-tip: var(--qt-shadow-4);
+  /* Figma 333592:27683 avatar atmosphere, requested for personal attention. */
+  --app-attention-violet: #4626ff;
+  --app-attention-pink: #ff54c0;
+  --app-attention-orchid: #ef52ff;
+  --app-attention-label: #846eff; /* welcome-sparkles.svg gradient start */
+}
+body, button, input, textarea, select { font-family: var(--qt-font) !important; letter-spacing: 0 !important; }
+body { color: var(--qt-text-primary) !important; }
+.app, .app > .sidebar { background: var(--qt-fill-2) !important; }
+.sidebar .sidebar__brand .logo { width: 36px !important; height: 36px !important; flex: 0 0 36px !important; }
+.sidebar .sidebar__brand { min-height: 68px !important; padding: 16px 16px !important; }
+.sidebar .nav__label, .sidebar .project__name, .sidebar .task__name { font: 400 14px/22px var(--qt-font) !important; }
+.sidebar .nav__item.is-active .nav__label { font-weight: 500 !important; }
+.topbar__title, .pd__title, .tv__title { font: 500 18px/28px var(--qt-font) !important; }
+.btn { font: 400 14px/22px var(--qt-font) !important; }
+.tbtn, .st-button { height: 36px !important; min-height: 36px !important; padding: 0 16px !important; border-radius: 8px !important; font: 400 14px/22px var(--qt-font) !important; }
+.btn--primary, .tbtn--primary, .st-primary { background: var(--qt-brand) !important; border-color: var(--qt-brand) !important; color: var(--qt-text-white) !important; }
+.btn--sm { font: 400 12px/20px var(--qt-font) !important; }
+.btn--primary:hover, .st-primary:hover { background: var(--qt-brand-hover) !important; border-color: var(--qt-brand-hover) !important; }
+.btn--primary:disabled { background: var(--qt-fill-4) !important; color: var(--qt-text-disabled) !important; border-color: var(--qt-fill-4) !important; opacity: 1 !important; }
+.btn--danger { color: var(--qt-error) !important; border: 1px solid var(--qt-error) !important; }
+.btn--danger:hover { background: var(--qt-error-light) !important; }
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), .pd-field, .pd-search, .tv-field, .persona-input {
+  font: 400 14px/22px var(--qt-font) !important;
+  border-color: var(--qt-border-1) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):is(:hover,:focus), textarea:focus {
+  border-color: var(--qt-brand) !important; box-shadow: none !important;
+}
+input[aria-invalid=true], textarea[aria-invalid=true], .st-dialog [aria-invalid=true] { border-color: var(--qt-error) !important; }
+.st-dialog .st-error { color: var(--qt-error) !important; }
+input:disabled, textarea:disabled { background: var(--qt-fill-2) !important; color: var(--qt-text-disabled) !important; cursor: not-allowed; }
+.composer-dock .composer-dock__inner { max-width: 800px !important; width: min(100%,800px) !important; }
+.composer-dock .composer { border-radius: 24px !important; box-shadow: none !important; max-height: 300px; }
+.app .composer-dock #composer { border-radius: 24px !important; box-shadow: none !important; border: 1px solid var(--qt-border-1) !important; }
+.app .composer-dock #composer:focus-within { border-color: var(--qt-brand) !important; }
+#workbenchDashboard .focus-hero { background: var(--qt-fill-1) !important; background-image: none !important; border: 1px solid var(--qt-border-1) !important; box-shadow: none !important; border-radius: 12px !important; }
+#workbenchDashboard .focus-hero::before, #workbenchDashboard .focus-hero::after { display: none !important; }
+#workbenchDashboard .focus-hero__suggestion, #workbenchDashboard .focus-reason { background: var(--qt-fill-2) !important; box-shadow: none !important; }
+.sidebar .nav__item.is-active .nav__label { text-decoration: none !important; }
+/* Preserve the Demo's original gradient geometry with semantic state colors. */
+#workbenchScroll #workbenchDashboard .focus-hero {
+  background: url("./figma-home-main-card-pattern.svg") right 28.5px top -49px / 146.5px 150px no-repeat, linear-gradient(180deg, transparent 0%, var(--qt-fill-1) 100%), linear-gradient(120deg, color-mix(in srgb, var(--app-attention-violet) 12%, var(--qt-fill-1)) 0%, color-mix(in srgb, var(--app-attention-violet) 8%, var(--qt-fill-1)) 65%, color-mix(in srgb, var(--app-attention-pink) 3%, var(--qt-fill-1)) 100%) !important;
+  border-color: color-mix(in srgb, var(--app-attention-violet) 22%, var(--qt-fill-1)) !important;
+  box-shadow: var(--qt-shadow-2) !important;
+}
+#workbenchScroll #workbenchDashboard .focus-option { background: linear-gradient(135deg, color-mix(in srgb, var(--qt-fill-1) 72%, transparent), color-mix(in srgb, var(--app-attention-violet) 3%, var(--qt-fill-1))) !important; border-color: color-mix(in srgb, var(--qt-fill-1) 62%, transparent) !important; box-shadow: var(--qt-shadow-2) !important; }
+#workbenchScroll #workbenchDashboard .focus-option {
+  border-radius: 12px !important;
+  padding: 16px !important;
+}
+#workbenchScroll #workbenchDashboard .focus-hero .btn--primary { background: var(--qt-brand) !important; color: var(--qt-text-white) !important; }
+#workbenchScroll #workbenchDashboard .focus-hero .btn--primary:hover { background: var(--qt-brand-hover) !important; }
+.workflow-project-page .workflow-node {
+  --workflow-state-color: var(--qt-palette-gray-4);
+  --workflow-state-fill: var(--qt-fill-2);
+  --workflow-state-text: var(--qt-text-secondary);
+}
+.workflow-project-page .workflow-node:is(.is-running,.is-active) {
+  --workflow-state-color: var(--qt-warning);
+  --workflow-state-fill: var(--qt-warning-light);
+  --workflow-state-text: var(--qt-warning-active);
+}
+.workflow-project-page .workflow-canvas .workflow-node .workflow-node__body .workflow-node__title {
+  font: normal 600 14px/22px var(--qt-font) !important;
+  color: var(--qt-text-primary) !important;
+  letter-spacing: 0 !important;
+}
+.workflow-project-page .workflow-canvas .workflow-node .workflow-node__body .workflow-node__owner,
+.workflow-project-page .workflow-canvas .workflow-node .workflow-node__body .workflow-node__owner > span {
+  font: normal 500 10px/16px var(--qt-font) !important;
+  color: var(--qt-text-secondary) !important;
+  letter-spacing: 0 !important;
+}
+.workflow-project-page .workflow-node.is-done {
+  --workflow-state-color: var(--qt-success);
+  --workflow-state-fill: var(--qt-success-light);
+  --workflow-state-text: var(--qt-success-active);
+}
+.workflow-project-page .workflow-node.is-blocked {
+  --workflow-state-color: var(--qt-palette-gray-4);
+  --workflow-state-fill: var(--qt-fill-2);
+  --workflow-state-text: var(--qt-text-secondary);
+}
+.workflow-project-page .workflow-node:is(.is-mine,.is-human) {
+  --workflow-state-color: var(--app-attention-violet);
+  --workflow-state-fill: color-mix(in srgb, var(--app-attention-violet) 10%, var(--qt-fill-1));
+  --workflow-state-text: var(--app-attention-label);
+}
+.workflow-project-page .workflow-node.is-dependent {
+  --workflow-state-color: var(--qt-error);
+  --workflow-state-fill: var(--qt-error-light);
+  --workflow-state-text: var(--qt-error-active);
+}
+.workflow-project-page .workflow-node:is(.is-mine,.is-human,.is-running,.is-active,.is-done,.is-blocked,.is-selected,.is-focused,.is-edge-source,.is-edge-target) {
+  background: var(--workflow-state-fill) !important;
+  border-color: color-mix(in srgb, var(--workflow-state-color) 34%, transparent) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--workflow-state-color) 10%, transparent), 0 12px 28px color-mix(in srgb, var(--workflow-state-color) 10%, transparent) !important;
+}
+.workflow-project-page .workflow-node.is-blocked { border-color: var(--qt-border-2) !important; }
+.workflow-project-page .workflow-node:is(.is-mine,.is-human) {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--app-attention-violet) 12%, var(--qt-fill-1)) 0%, color-mix(in srgb, var(--app-attention-violet) 5%, var(--qt-fill-1)) 52%, var(--qt-fill-1) 100%) !important;
+}
+.workflow-project-page .workflow-node.is-dependent { border-color: var(--qt-palette-red-3) !important; }
+.workflow-project-page .workflow-node:is(.is-selected,.is-focused,.is-edge-source,.is-edge-target) { border-color: var(--workflow-state-color) !important; }
+.workflow-project-page .workflow-node:is(.is-edge-source,.is-edge-target) .workflow-node__port { border-color: var(--workflow-state-color) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--workflow-state-color) 14%, transparent) !important; }
+.workflow-project-page .workflow-edge.is-selected { stroke: var(--qt-brand) !important; filter: none !important; }
+.workflow-project-page .workflow-edge-label.is-selected text { fill: var(--qt-text-primary) !important; }
+.workflow-project-page .workflow-node:is(.is-mine,.is-human,.is-running,.is-active,.is-done,.is-blocked) .workflow-node__status { background: var(--workflow-state-fill) !important; color: var(--workflow-state-text) !important; }
+.composer textarea { max-height: 240px !important; }
+/* Utility pages share a content track and scrollbar space. */
+.main {
+  --utility-page-max: 1300px;
+  --utility-page-gutter: 24px;
+}
+#capabilityHubView,
+#scheduledTasksView {
+  scrollbar-gutter: stable;
+}
+#capabilityHubView .capability-hub,
+#scheduledTasksView {
+  padding-inline: var(--utility-page-gutter) !important;
+}
+#capabilityHubView .capability-hub {
+  width: 100%;
+  max-width: none;
+}
+#capabilityHubView .capability-hub > header,
+#capabilityHubView .capability-hub__body,
+#scheduledTasksView .st-content {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: var(--utility-page-max) !important;
+  margin-inline: auto !important;
+}
+@media (max-width: 720px) {
+  .main { --utility-page-gutter: 16px; }
+}
+.composer .composer__toolbar { padding: 12px !important; }
+.composer .send-btn { width: 36px !important; height: 36px !important; min-height: 36px !important; border-radius: 50% !important; }
+.query-queue + .composer { border-radius: 0 0 24px 24px !important; }
+.query-queue[hidden] + .composer { border-radius: 24px !important; }
+.send-btn:hover { background: var(--qt-brand-hover) !important; }
+.send-btn:disabled { background: var(--qt-fill-4) !important; color: var(--qt-text-disabled) !important; cursor: not-allowed; }
+.tv-message--user, .scenario-message--user { max-width: min(100%,680px) !important; }
+.pd-mask, .tv-mask, .scenario-mask { background: rgba(0,0,0,.6) !important; backdrop-filter: blur(4px) !important; }
+.st-dialog::backdrop, dialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(4px); }
+.st-switch[aria-checked=true] > .st-switch-track { background: var(--qt-component-switch-small-on) !important; }
+.st-switch[aria-checked=true]:hover > .st-switch-track { background: var(--qt-component-switch-small-hover) !important; }
+.capability-avatar { width: 42px !important; height: 42px !important; }
+.pd-tag, .tv-tag, .skill-chip { font: 400 10px/14px var(--qt-font) !important; height: 20px !important; border-radius: 4px !important; }
+.pd-dialog, .tv-dialog, .scheduled-dialog, .st-dialog { border-radius: 20px !important; padding: 32px !important; }
+.pd-dialog h2, .tv-dialog h2, .scheduled-dialog h2, .st-dialog h2 { font: 500 20px/28px var(--qt-font) !important; }
+.st-dialog input { height: 36px !important; min-height: 36px !important; }
+.st-dialog .st-fields .st-choice { padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+.st-dialog .st-fields .st-choice > summary { width: 100% !important; margin: 0 !important; }
+.capability-card p, .focus-hero__copy > p { color: var(--qt-text-secondary) !important; }
+* { scrollbar-color: var(--qt-border-2) transparent; }
+*::-webkit-scrollbar-thumb { background: var(--qt-border-2); }
+*::-webkit-scrollbar-thumb:hover { background: var(--qt-text-disabled); }

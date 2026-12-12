@@ -1,0 +1,379 @@
+/* Figma 6807:12182 / 8869:57640. Shared by every task and task preview. */
+:root {
+  --task-ui:14px; --task-ui-line:22px; --task-meta:12px; --task-meta-line:20px;
+  --task-body:16px; --task-body-line:26px; --task-h1:20px; --task-h1-line:32px;
+  --task-h2:18px; --task-h2-line:28px; --task-table:15px; --task-table-line:24px;
+  --task-gap:16px; --task-small-gap:8px; --task-message-gap:32px; --task-end-gap:12px;
+  --tv-max:864px; --task-code-radius:12px;
+}
+
+/* Local task refinements: keep the primary label clean and temporarily
+   remove the conversation locator without reserving an empty rail. */
+#workbenchDashboard .focus-hero__actions .btn--primary::after {
+  content: none;
+  margin: 0;
+}
+
+.scenario-conversation-nav {
+  display: none;
+}
+
+.scenario-flow.scenario-graph-flow {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.task-view,.tv-preview { font-family:var(--product-font); font-size:var(--task-ui); line-height:var(--task-ui-line); }
+.task-view .tv__inner { max-width:var(--tv-max); padding:24px 32px 200px; }
+.task-view .tv__head { padding-bottom:24px; margin-bottom:24px; }
+.task-view .tv__title-row h2 { font-size:var(--task-h1); line-height:var(--task-h1-line); font-weight:600; }
+.tv__crumb,.tv__meta,.tv-tag,.tv-process,.tv-step__text { font-size:var(--task-ui); line-height:var(--task-ui-line); }
+.tv__meta { margin-top:8px; }
+.tv-tag,.tv-badge { height:auto; min-height:22px; padding:2px 8px; }
+.tv-msg { display:flex; gap:0; margin-bottom:var(--task-message-gap); }
+.tv-msg--ai>.tv-msg__avatar { display:none; }
+.tv-msg--ai>.tv-msg__col { width:100%; max-width:100%; align-items:stretch; }
+.tv-msg--user>.tv-msg__col { max-width:88%; }
+.tv-msg__bubble { font-family:var(--product-font); font-size:var(--task-body); line-height:var(--task-body-line); padding:12px 16px; border:0; border-radius:8px; background:var(--product-surface); overflow-wrap:anywhere; }
+.tv-user-disclosure { background:var(--product-surface); border-radius:8px; padding:12px 16px; }
+.tv-user-disclosure summary { font-size:var(--task-body); line-height:var(--task-body-line); cursor:pointer; overflow-wrap:anywhere; }
+.tv-user-disclosure summary::after { content:'展开全文'; display:block; font-size:var(--task-meta); line-height:var(--task-meta-line); text-align:right; color:var(--product-muted); margin-top:8px; }
+.tv-user-disclosure[open] summary::after { content:'收起全文'; }
+.tv-user-disclosure .tv-msg__bubble { padding:12px 0 0; }
+.tv-prose,.tv-pv__doc { font-family:var(--product-font); font-size:var(--task-body); line-height:var(--task-body-line); color:var(--product-fg); overflow-wrap:anywhere; }
+.tv-prose h2,.tv-pv__doc h2 { font-size:var(--task-h1); line-height:var(--task-h1-line); font-weight:600; margin:24px 0 16px; }
+.tv-prose h3,.tv-pv__doc h3 { font-size:var(--task-h2); line-height:var(--task-h2-line); font-weight:500; margin:24px 0 16px; }
+.tv-prose h4,.tv-pv__doc h4 { font-size:var(--task-body); line-height:var(--task-body-line); font-weight:500; margin:16px 0 8px; }
+.tv-prose p,.tv-pv__doc p { margin:0 0 var(--task-gap); }
+.tv-prose ul,.tv-prose ol { margin:0 0 16px; padding-left:24px; }
+.tv-prose li { margin:8px 0; }
+.tv-prose strong { font-weight:500; }
+.tv-prose>:first-child,.tv-pv__doc>:first-child { margin-top:0; }
+.tv-prose hr { border:0; border-top:1px solid var(--product-border); margin:28px 0; }
+.tv-prose code { font-family:Consolas,monospace; font-size:var(--task-ui); line-height:20px; border-radius:4px; background:var(--product-surface); padding:2px 6px; }
+.tv-prose pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; margin:16px 0; background:var(--product-surface); border-radius:var(--task-code-radius); }
+.tv-prose pre code { padding:0; font-size:var(--task-body); line-height:var(--task-body-line); }
+.tv-prose table,.tv-pv__table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:var(--task-table); line-height:var(--task-table-line); }
+.tv-prose th,.tv-prose td,.tv-pv__table th,.tv-pv__table td { padding:10px 8px; border:0; border-bottom:1px solid var(--product-border); text-align:left; overflow-wrap:anywhere; font-size:inherit; line-height:inherit; }
+.tv-prose th,.tv-pv__table th { font-weight:500; color:var(--product-fg); }
+.tv-cite,.tv-pv__doc p.is-cite { border:0; border-radius:8px; background:var(--product-surface); padding:12px 16px; color:var(--product-muted); font-size:var(--task-ui); line-height:var(--task-ui-line); }
+.tv-process { border:0; border-radius:0; background:transparent; margin:0 0 24px; overflow:visible; }
+.tv-process__head { padding:4px 0; min-height:32px; gap:8px; flex-wrap:wrap; font-size:var(--task-ui); line-height:var(--task-ui-line); }
+.tv-process__summary { font-weight:400; color:var(--product-muted); }
+.tv-process__head .tv-process__caret { margin-left:0; }
+.tv-process__body { padding:8px 0 0 8px; margin:4px 0 0 8px; border-left:1px solid var(--product-border); }
+.tv-step { gap:8px; padding:4px 0; }
+.tv-step__text { color:var(--product-muted); }
+.tv-step__state { display:inline; font-size:var(--task-meta); margin-right:8px; }
+.tv-end-state { display:flex; align-items:center; gap:8px; margin-top:var(--task-end-gap); font-size:var(--task-ui); line-height:var(--task-ui-line); color:var(--product-muted); }
+.tv-end-state::before { content:'✓'; font-weight:600; }
+.tv-end-state[data-state='running']::before { content:'…'; }
+.tv-end-state[data-state='failed']::before { content:'!'; }
+.tv-end-state[data-state='stopped']::before { content:'Ⅱ'; }
+.tv-msg__actions { gap:8px; margin-top:var(--task-end-gap); flex-wrap:wrap; }
+.tv-act { min-height:28px; height:auto; font-size:var(--task-meta); line-height:var(--task-meta-line); padding:4px 8px; }
+.tv-msg__meta { opacity:1; margin-top:8px; font-size:var(--task-meta); line-height:var(--task-meta-line); }
+.tv-gen { margin-top:16px; }
+.tv-gen__grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.tv-file { min-height:64px; padding:12px; gap:12px; background:var(--product-bg); border:1px solid var(--product-border); box-shadow:none; border-radius:8px; }
+.tv-file__body { display:grid; gap:4px; flex:1; }
+.tv-file__name { display:block; font-size:var(--task-ui); line-height:var(--task-meta-line); font-weight:400; }
+.tv-file__meta { display:block; font-size:var(--task-meta); line-height:var(--task-meta-line); }
+.tv-meeting,.tv-ext { border:1px solid var(--product-border); box-shadow:none; border-radius:8px; margin:0 0 16px; font-size:var(--task-ui); line-height:var(--task-ui-line); background:var(--product-bg); }
+.tv-meeting__head,.tv-meeting__form,.tv-meeting__foot,.tv-ext__head { padding:16px; }
+.tv-meeting__logo { font-size:var(--task-meta); line-height:var(--task-meta-line); }
+.tv-meeting__htext,.tv-ext__row { min-width:0; }
+.tv-meeting__htext b,.tv-ext__head b { font-size:var(--task-ui); font-weight:500; }
+.tv-meeting__htext span,.tv-meeting__hint,.tv-ext small { font-size:var(--task-meta); line-height:var(--task-meta-line); }
+.tv-ext__row>*,.tv-meeting__field>span { display:block; overflow-wrap:anywhere; }
+.tv-meeting__head { padding: 8px 16px; }
+.tv-meeting__form { padding: 12px 16px; }
+.tv-meeting__foot { padding: 8px 16px; }
+.tv-meeting__field>span { white-space: nowrap; overflow-wrap: normal; }
+.tv-meeting .tv-meeting__field>input,
+.tv-meeting .tv-meeting__field>select,
+.tv-meeting .tv-meeting__field>.tv-people {
+  height: 32px!important; min-height: 32px!important;
+  padding-top: 0!important; padding-bottom: 0!important;
+  border-radius: 6px!important; box-sizing: border-box;
+  font-size: 12px!important; line-height: 20px!important;
+}
+.tv-meeting .tv-people__edit {
+  width: auto!important; min-width: 0!important; height: auto!important; min-height: 0!important;
+  padding: 0!important; white-space: nowrap;
+}
+.tv-meeting .tv-people__view { overflow: hidden; }
+.tv-meeting .tv-people__view em { min-width: 0; }
+.tv-meeting__foot,.tv-ext__actions { display:flex; flex-wrap:wrap; gap:8px; }
+.tv-aside__head { padding:12px 16px; }
+.tv-aside__title b { font-size:var(--task-ui); line-height:var(--task-ui-line); }
+.tv-aside__body { padding:16px 24px 160px; }
+@media(hover:hover) { .tv-process__head:hover { background:transparent; color:var(--product-fg); } .tv-file:hover { background:var(--product-surface); } }
+@media(max-width:768px) { .task-view .tv__inner { padding:16px 16px 224px; } .tv-msg--user>.tv-msg__col { max-width:100%; } .tv-gen__grid { grid-template-columns:minmax(0,1fr); } .tv__aside:not(.is-fullscreen) { flex-basis:45%; } .tv-aside__body { padding:16px; } .tv-act,.tv-process__head,.tv-user-disclosure summary { min-height:44px; } }
+@media(max-width:480px) { .tv__layout { flex-direction:column; } .tv__aside:not(.is-fullscreen) { flex:0 1 45%; width:100%!important; border-left:0; border-top:1px solid var(--product-border); } }
+
+/* Figma 6053:8620 / 6807:29740 — navigation and conversation alignment. */
+.project__tasks { gap:2px; margin:4px 0 8px; padding-left:24px; }
+.project-task-link { min-height:40px; padding:8px 10px; gap:10px; border-radius:8px; }
+.project-task-link>i { width:8px; height:8px; }
+.project-task-link>span { display:block; flex:1 1 auto; min-width:0; }
+.project-task-link b { display:block; font-size:14px; line-height:22px; font-weight:400; }
+.project-task-link small { display:none; }
+.project-task-status { padding:1px 6px; font-size:12px; line-height:20px; font-weight:400; }
+.project-task-all { min-height:36px; padding:7px 10px 7px 18px; font-size:14px; line-height:22px; }
+.project-task-all b { font-size:12px; line-height:20px; }
+
+#workbenchDashboard .focus-hero__actions .btn--primary {
+  min-width:0; min-height:36px; padding:0 16px;
+  border:1px solid var(--product-accent); border-radius:8px;
+  background:var(--product-accent); color:var(--product-bg);
+  font-size:14px; line-height:22px; font-weight:500; box-shadow:none;
+}
+#workbenchDashboard .focus-hero__actions .btn--primary::after { content:none; margin:0; }
+@media(hover:hover) {
+  #workbenchDashboard .focus-hero__actions .btn--primary:hover {
+    outline:0; background:var(--product-accent); color:var(--product-bg); box-shadow:0 0 0 3px var(--product-border);
+  }
+}
+
+.task-view,.task-view .tv__main { background:var(--product-surface); }
+.task-view .tv__inner { max-width:960px; padding:24px 32px 200px; }
+.task-view .tv__thread { padding:32px; border:1px solid var(--product-border); border-radius:8px; background:var(--product-bg); }
+.tv-msg { margin-bottom:32px; }
+.tv-msg:last-child { margin-bottom:0; }
+.tv-msg--user>.tv-msg__col { max-width:72%; }
+.tv-msg__bubble { padding:10px 14px; font-size:14px; line-height:22px; }
+.tv-msg--ai>.tv-msg__col { width:100%; max-width:100%; }
+.tv-process { margin:0 0 20px; }
+.tv-process__head { min-height:30px; padding:4px 0; }
+.tv-process__body { margin-left:7px; padding:8px 0 0 15px; }
+.tv-gen { margin-top:20px; padding-top:16px; border-top:1px solid var(--product-border); }
+.tv-gen__head { margin-bottom:12px; }
+.tv-file { min-height:68px; padding:12px 14px; }
+.tv-file__name { font-weight:500; }
+.tv-msg__actions { margin-top:12px; }
+.tv-act { color:var(--product-muted); }
+
+/* Scenario tasks use a second renderer; keep it on the same Figma conversation system. */
+.tv__inner--scenario { max-width:1120px; }
+.tv__inner--scenario .tv__thread { padding:32px; }
+.scenario-flow.scenario-graph-flow { grid-template-columns:24px minmax(0,1fr); gap:20px; color:var(--product-fg); font-size:14px; line-height:22px; }
+.scenario-conversation .tv-msg,.scenario-conversation .tv-msg--user { margin-bottom:32px; }
+.scenario-conversation .tv-msg__avatar,.scenario-agent-message>.tv-msg__avatar { display:none; }
+.scenario-conversation .tv-msg--user>.tv-msg__col { max-width:72%; }
+.scenario-agent-intro { margin:0 0 16px; }
+.scenario-agent-intro small { font-size:12px; line-height:20px; color:var(--product-muted); }
+.scenario-agent-intro p { margin:4px 0 0; font-size:16px; line-height:26px; }
+.scenario-agent-message .scenario-graph-panel { margin-top:16px; border-color:var(--product-border); box-shadow:none; }
+.scenario-agent-message .scenario-result { margin-top:24px; padding-top:20px; border-top:1px solid var(--product-border); background:transparent; }
+.scenario-agent-message .scenario-result>small { font-size:12px; line-height:20px; color:var(--product-muted); }
+.scenario-agent-message .scenario-result h3 { font-size:18px; line-height:28px; font-weight:500; }
+.scenario-agent-message .scenario-result>p { font-size:16px; line-height:26px; }
+.scenario-deliverables { gap:8px; margin:16px 0 0; }
+.scenario-deliverables article { min-height:68px; padding:12px 14px; border-color:var(--product-border); background:var(--product-bg); box-shadow:none; }
+.scenario-deliverables b { font-size:14px; line-height:22px; font-weight:500; }
+.scenario-deliverables small { font-size:12px; line-height:20px; }
+.scenario-deliverables button { font-size:12px; line-height:20px; color:var(--product-accent); }
+.scenario-past-process { margin-top:16px; border-color:var(--product-border); }
+.scenario-past-process>summary { padding:9px 12px; font-size:12px; line-height:20px; }
+.scenario-disclaimer { font-size:12px; line-height:20px; color:var(--product-muted); }
+
+@media(max-width:768px) {
+  .task-view .tv__inner { padding:16px 16px 224px; }
+  .task-view .tv__thread,.tv__inner--scenario .tv__thread { padding:20px 16px; }
+  .tv-msg--user>.tv-msg__col,.scenario-conversation .tv-msg--user>.tv-msg__col { max-width:88%; }
+}
+
+/* Figma detail pass: independent and project task lists share one rhythm. */
+.standalone { margin-top:16px; padding-top:16px; }
+.standalone-tree { gap:2px; }
+.standalone-tree .task__row {
+  min-height:40px;
+  height:auto;
+  padding:8px 10px;
+  gap:10px;
+  border-radius:8px;
+  color:var(--product-muted);
+}
+.standalone-tree .task__row:hover,
+.standalone-tree .task__row.is-selected {
+  background:var(--product-surface);
+  color:var(--product-fg);
+  outline:0;
+  box-shadow:none;
+}
+.standalone-tree .task__dot { width:16px; height:16px; flex:0 0 16px; }
+.standalone-tree .task__name {
+  display:block;
+  font-size:14px;
+  line-height:22px;
+  font-weight:400;
+  color:var(--product-fg);
+}
+.standalone-tree .task__meta {
+  flex:none;
+  padding:1px 6px;
+  border-radius:8px;
+  background:var(--product-bg);
+  color:var(--product-muted);
+  font-size:12px;
+  line-height:20px;
+}
+.standalone-tree .task__row.is-selected .task__meta { background:var(--product-bg); color:var(--product-fg); }
+.standalone-tree .task__more { flex:0 0 24px; }
+
+/* Figma conversation canvas: title stays in the top bar; content is an open reading surface. */
+.task-view,
+.task-view .tv__main { background:var(--product-bg); }
+.task-view .tv__inner {
+  max-width:800px;
+  padding:32px 24px 192px;
+}
+.task-view .tv__thread,
+.tv__inner--scenario .tv__thread {
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+.tv-msg { margin-bottom:36px; }
+.tv-msg--user>.tv-msg__col { max-width:68%; }
+.tv-msg__bubble {
+  padding:10px 14px;
+  border:0;
+  border-radius:8px;
+  background:var(--product-surface);
+  color:var(--product-fg);
+  font-size:14px;
+  line-height:22px;
+}
+.tv-msg--user .tv-msg__meta { justify-content:flex-end; }
+.tv-msg--ai>.tv-msg__avatar { display:none; }
+.tv-msg--ai>.tv-msg__col { width:100%; max-width:100%; }
+.tv-prose { max-width:72ch; }
+.tv-prose h3 { margin:24px 0 12px; }
+.tv-prose p { margin-bottom:16px; }
+.tv-process {
+  margin:0 0 20px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--product-border);
+}
+.tv-process__head { width:auto; min-height:32px; padding:4px 0; }
+.tv-process__summary { font-size:14px; line-height:22px; color:var(--product-muted); }
+.tv-process__body { margin:4px 0 0 7px; padding:8px 0 0 15px; border-left:1px solid var(--product-border); }
+.tv-step { padding:4px 0; }
+.tv-gen { margin-top:24px; padding-top:20px; border-top:1px solid var(--product-border); }
+.tv-gen__head { margin-bottom:12px; font-size:14px; line-height:22px; }
+.tv-gen__grid { grid-template-columns:minmax(0,1fr); gap:8px; }
+.tv-file { width:100%; min-height:68px; padding:12px 14px; background:var(--product-bg); }
+.tv-file__name { font-size:14px; line-height:22px; font-weight:500; }
+.tv-file__meta { font-size:12px; line-height:20px; }
+.tv-msg__actions { margin-top:12px; }
+.tv-msg__meta { margin-top:8px; color:var(--product-muted); }
+
+.main:has(#taskView:not([hidden])) .composer-dock {
+  padding:16px 24px 20px;
+  background:var(--product-bg);
+  border-top:1px solid var(--product-border);
+}
+.main:has(#taskView:not([hidden])) .composer {
+  max-width:800px;
+  border:1px solid var(--product-border);
+  border-radius:8px;
+  background:var(--product-bg);
+  box-shadow:none;
+}
+.main:has(#taskView:not([hidden])) .composer__mini { height:56px; padding:0 10px 0 16px; }
+.main:has(#taskView:not([hidden])) .composer__mini .mini-avatar { display:none; }
+.main:has(#taskView:not([hidden])) .composer__mini .mini-hint { font-size:14px; line-height:22px; }
+
+.tv__inner--scenario { max-width:960px; }
+.scenario-flow.scenario-graph-flow { grid-template-columns:24px minmax(0,1fr); gap:20px; }
+.scenario-conversation .tv-msg,
+.scenario-conversation .tv-msg--user { margin-bottom:36px; }
+.scenario-conversation .tv-msg--user>.tv-msg__col { max-width:68%; }
+.scenario-agent-intro { margin-bottom:20px; }
+.scenario-agent-intro p { max-width:72ch; font-size:16px; line-height:26px; }
+.scenario-agent-message .scenario-graph-panel { margin-top:20px; }
+.scenario-agent-message .scenario-result { margin-top:28px; padding-top:24px; }
+.scenario-deliverables { grid-template-columns:minmax(0,1fr); }
+.scenario-deliverables article { min-height:68px; }
+.scenario-past-process>summary { background:var(--product-bg); }
+
+@media(max-width:768px) {
+  .task-view .tv__inner { padding:24px 16px 216px; }
+  .tv-msg--user>.tv-msg__col,
+  .scenario-conversation .tv-msg--user>.tv-msg__col { max-width:88%; }
+  .main:has(#taskView:not([hidden])) .composer-dock { padding:12px 16px 16px; }
+}
+
+/* Figma task chrome: quiet title bar and icon-only project task states. */
+:root { --app-topbar-h:48px; --task-result-red:#ff4d4f; }
+.topbar {
+  flex-basis:var(--app-topbar-h);
+  height:var(--app-topbar-h);
+  padding:0 20px;
+  border-bottom:0;
+  background:var(--product-bg);
+  box-shadow:none;
+}
+.topbar h1 {
+  font-size:14px;
+  line-height:22px;
+  font-weight:500;
+}
+.topbar__actions .icon-btn { width:32px; height:32px; }
+
+.project-task-link { gap:8px; }
+.project-task-link>i { display:none; }
+.project-task-status {
+  position:relative;
+  display:block;
+  flex:none;
+  width:12px;
+  height:12px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:transparent;
+  font-size:0;
+  line-height:0;
+}
+.project-task-status::before {
+  content:"";
+  display:block;
+  box-sizing:border-box;
+  width:6px;
+  height:6px;
+  margin:3px;
+  border-radius:50%;
+  background:var(--product-muted);
+}
+.project-task-status.status-done::before {
+  display:none;
+}
+.project-task-status.status-done:not(.is-unread) {
+  width:0;
+}
+.project-task-status.status-done.is-unread::before {
+  display:block;
+  background:var(--task-result-red);
+}
+.project-task-status.status-doing::before {
+  width:12px;
+  height:12px;
+  margin:0;
+  border:0;
+  background:repeating-conic-gradient(from 0deg, var(--product-border) 0 6deg, transparent 6deg 30deg);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 2px), var(--qt-text-primary) calc(100% - 2px));
+  mask:radial-gradient(farthest-side, transparent calc(100% - 2px), var(--qt-text-primary) calc(100% - 2px));
+  animation:project-task-status-spin .8s linear infinite;
+}
+.project-task-all {
+  justify-content:flex-start;
+  padding-left:10px;
+}
+@keyframes project-task-status-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) {
+  .project-task-status.status-doing::before { animation:none; }
+}
